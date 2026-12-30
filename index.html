@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dream Pets</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d31;
+      --card-2: #192640;
+      --text: #f3f7ff;
+      --muted: #9fb0cc;
+      --accent: #22b8cf;
+      --nav-bg: rgba(16, 26, 46, 0.94);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 84px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(11,18,32,0.98), rgba(11,18,32,0.86));
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+    .pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .garland {
+      height: 14px;
+      background: radial-gradient(circle, #ff595e 4px, transparent 5px) 0 4px/28px 14px repeat-x,
+                  radial-gradient(circle, #ffd166 4px, transparent 5px) 14px 4px/28px 14px repeat-x;
+      opacity: 0.9;
+    }
+    .wrap { padding: 14px 16px; }
+    h1 {
+      margin: 6px 0 8px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+    h1 span { color: #38bdf8; }
+    .subtitle {
+      margin: 0 auto 16px;
+      max-width: 340px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .game-card {
+      position: relative;
+      height: 150px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      transition: transform 0.12s ease;
+    }
+    .game-card:active { transform: scale(0.985); }
+    .game-card::after {
+      content: "";
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 25%, rgba(6,10,18,0.88) 100%);
+      position: absolute;
+    }
+    .game-title {
+      position: relative;
+      z-index: 2;
+      font-size: 24px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .g-robux { background: radial-gradient(circle at 50% 35%, #3a3322, #111318 75%); }
+    .g-adopt { background: linear-gradient(135deg, #5b8df6, #d982b8); }
+    .g-ps99  { background: linear-gradient(135deg, #1d4ed8, #0f172a); }
+    .g-gag   { background: linear-gradient(135deg, #15803d, #0f172a); }
+
+    .section-title {
+      margin: 22px 0 6px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .all-reviews-link {
+      display: block;
+      text-align: center;
+      color: #38bdf8;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .reviews {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .reviews::-webkit-scrollbar { display: none; }
+    .review-card {
+      flex: 0 0 88%;
+      max-width: 340px;
+      scroll-snap-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .quote-mark {
+      color: #22b8cf;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    .stars { color: #fbbf24; font-size: 15px; letter-spacing: 1px; }
+    .review-text {
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+    .review-name { font-size: 14px; font-weight: 700; }
+    .review-date { font-size: 12px; color: var(--muted); }
+    .reviews-dots-wrap { text-align: center; }
+    .reviews-dots {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px auto 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .review-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(159, 176, 204, 0.35);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .review-dot.active {
+      width: 22px;
+      background: var(--text);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #06121a;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 22px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn.active {
+      background: var(--card-2);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🎅 Dream Pets</div>
+    <div class="pill" id="userBadge">Гость</div>
+  </div>
+  <div class="garland"></div>
+
+  <main class="wrap">
+    <section class="view active" id="view-market">
+      <h1>Выберите <span>игру</span></h1>
+      <p class="subtitle">Лучший маркетплейс по предметам и робуксам с автоматической передачей и гарантией сделки</p>
+
+      <div class="game-card g-robux" data-open-game="robux">
+        <div class="game-title">Робуксы</div>
+      </div>
+      <div class="game-card g-adopt" data-open-game="adopt_me">
+        <div class="game-title">Adopt Me</div>
+      </div>
+      <div class="game-card g-ps99" data-open-game="ps99">
+        <div class="game-title">Pet Simulator 99</div>
+      </div>
+      <div class="game-card g-gag" data-open-game="grow_a_garden">
+        <div class="game-title">Grow a Garden</div>
+      </div>
+
+      <div class="section-title">Нам <span style="color:#22b8cf;">доверяют</span></div>
+      <div class="section-sub">Отзывы покупателей из нашей группы ВКонтакте</div>
+      <a class="all-reviews-link" href="https://vk.com" target="_blank" rel="noopener">Все отзывы &gt;</a>
+
+      <div class="reviews" id="reviewsTrack"></div>
+      <div class="reviews-dots-wrap">
+        <div class="reviews-dots" id="reviewsDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-robux">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;">Робуксы и кошелёк</h2>
+        <p class="subtitle" style="text-align:left;margin:0 0 12px;">Баланс: <b id="balanceVal">0 ₽</b></p>
+        <button class="btn" id="btnTopup">Запросить пополнение в боте</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-qa">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;">Сделки, Q&amp;A и поддержка</h2>
+        <p class="subtitle" style="text-align:left;margin:0 0 10px;">
+          1. Выбираешь игру и лот.<br>
+          2. Подтверждаешь сделку с гарантией.<br>
+          3. Получаешь предмет или робуксы.
+        </p>
+        <button class="btn" id="btnSupport">Написать в поддержку</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-profile">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;">Профиль</h2>
+        <div id="profileInfo" style="color:var(--muted);line-height:1.6;">Загрузка данных...</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="market"><span>🏠</span><span>Маркет</span></button>
+    <button class="nav-btn" data-tab="robux"><span>◎</span><span>Робуксы</span></button>
+    <button class="nav-btn" data-tab="qa"><span>?</span><span>Q&amp;A</span></button>
+    <button class="nav-btn" data-tab="profile"><span>👤</span><span>Профиль</span></button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const user = tg?.initDataUnsafe?.user;
+    const nickname = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Гость";
+    document.getElementById("userBadge").textContent = nickname;
+    document.getElementById("profileInfo").innerHTML =
+      `Никнейм: <b>${nickname}</b><br>` +
+      `Username: <b>${user?.username ? "@" + user.username : "не указан"}</b><br>` +
+      `ID: <b>${user?.id ?? "—"}</b>`;
+
+    const tabMap = {
+      home: "market",
+      market: "market",
+      wallet: "robux",
+      robux: "robux",
+      deals: "qa",
+      support: "qa",
+      how_it_works: "qa",
+      qa: "qa",
+      profile: "profile",
+    };
+
+    function switchTab(key) {
+      const target = tabMap[key] || "market";
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + target)?.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === target);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-open-game]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const game = card.dataset.openGame;
+        if (tg?.showPopup) {
+          tg.showPopup({
+            title: "Dream Pets",
+            message: `Каталог игры «${game}» подключим следующим шагом.`,
+            buttons: [{ type: "ok" }],
+          });
+        }
+      });
+    });
+
+    document.getElementById("btnTopup").addEventListener("click", () => {
+      tg?.sendData?.(JSON.stringify({ action: "topup_request" }));
+    });
+    document.getElementById("btnSupport").addEventListener("click", () => {
+      tg?.sendData?.(JSON.stringify({ action: "support_request" }));
+    });
+
+    const reviewsData = [
+      { name: "Open Box", date: "1 ноя в 17:57", text: "Не первый раз покупаю годли в ММ2 и петов в Adopt Me. 10/10!" },
+      { name: "Пи Рожок", date: "8 ноя в 20:28", text: "Никаких проблем с трансферами и выводом годли не было." },
+      { name: "Lesha A.", date: "17 окт в 18:57", text: "Покупаю робуксы и годли уже 4 месяца — ни разу не подвёл." },
+      { name: "Мария Л.", date: "7 ноя в 23:41", text: "Робуксы пришли быстро, всё отлично. Буду покупать ещё!" },
+      { name: "Елена С.", date: "28 окт в 15:50", text: "Очень давно заказываю робуксы здесь. Всегда без проблем." },
+      { name: "Наталья Д.", date: "21 ноя в 15:32", text: "Всё пришло, спасибо большое, буду пользоваться сайтом ещё." },
+      { name: "Ольга К.", date: "12 окт в 18:10", text: "Заказ пришёл в тот же день, поддержка ответила быстро." },
+      { name: "Андрей П.", date: "3 сен в 11:05", text: "Удобный сервис, всё понятно. Робуксы получил без задержек." },
+    ];
+
+    const reviewsTrack = document.getElementById("reviewsTrack");
+    const reviewsDots = document.getElementById("reviewsDots");
+
+    if (reviewsTrack && reviewsDots) {
+      const initials = (name) =>
+        name.split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
+
+      reviewsTrack.innerHTML = reviewsData
+        .map(
+          (r) => `
+          <article class="review-card">
+            <div class="review-top">
+              <span class="quote-mark">“</span>
+              <span class="stars">★★★★★</span>
+            </div>
+            <div class="review-text">${r.text}</div>
+            <div class="review-author">
+              <div class="review-avatar">${initials(r.name)}</div>
+              <div>
+                <div class="review-name">${r.name}</div>
+                <div class="review-date">${r.date}</div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      reviewsDots.innerHTML = reviewsData
+        .map((_, i) => `<span class="review-dot ${i === 0 ? "active" : ""}"></span>`)
+        .join("");
+
+      const dots = [...reviewsDots.querySelectorAll(".review-dot")];
+      reviewsTrack.addEventListener(
+        "scroll",
+        () => {
+          const card = reviewsTrack.querySelector(".review-card");
+          if (!card) return;
+          const step = card.offsetWidth + 12;
+          const idx = Math.min(dots.length - 1, Math.max(0, Math.round(reviewsTrack.scrollLeft / step)));
+          dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        },
+        { passive: true }
+      );
+    }
+
+    const initialSection = new URLSearchParams(location.search).get("section");
+    if (initialSection) switchTab(initialSection);
+  </script>
+</body>
+</html>
