@@ -7,32 +7,38 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #131d31;
-      --card-2: #192640;
+      --bg: #080d18;
+      --card: #111a2c;
+      --card-2: #18253d;
       --text: #f3f7ff;
-      --muted: #9fb0cc;
-      --accent: #22b8cf;
-      --nav-bg: rgba(16, 26, 46, 0.94);
-      --border: rgba(255, 255, 255, 0.08);
+      --muted: #93a4c2;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --nav-bg: rgba(15, 23, 42, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 84px;
+      padding: 0 0 92px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #101e36 0%, var(--bg) 52%);
       color: var(--text);
+      min-height: 100vh;
     }
+
+    /* Шапка */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: linear-gradient(180deg, rgba(11,18,32,0.98), rgba(11,18,32,0.86));
+      padding: 12px 16px 10px;
+      background: rgba(8, 13, 24, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .brand {
@@ -43,74 +49,150 @@
       font-size: 20px;
       letter-spacing: 0.2px;
     }
+    .brand span {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .pill {
       font-size: 12px;
       color: var(--muted);
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.06);
       padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
+
+    /* Гирлянда сверху */
     .garland {
-      height: 14px;
-      background: radial-gradient(circle, #ff595e 4px, transparent 5px) 0 4px/28px 14px repeat-x,
-                  radial-gradient(circle, #ffd166 4px, transparent 5px) 14px 4px/28px 14px repeat-x;
-      opacity: 0.9;
+      position: relative;
+      height: 28px;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 6px;
+      margin-bottom: 4px;
     }
-    .wrap { padding: 14px 16px; }
+    .garland::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: -12px;
+      height: 22px;
+      border-bottom: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 50%;
+    }
+    .bulb {
+      position: relative;
+      width: 9px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 7px;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 2.5px;
+      width: 4px;
+      height: 4px;
+      background: #1e293b;
+      border-radius: 1px;
+    }
+    .b1 { background: #ff595e; box-shadow: 0 0 12px 3px rgba(255, 89, 94, 0.75); animation-delay: 0s; }
+    .b2 { background: #ffd166; box-shadow: 0 0 12px 3px rgba(255, 209, 102, 0.75); animation-delay: 0.4s; margin-top: 10px; }
+    .b3 { background: #38bdf8; box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.75); animation-delay: 0.8s; margin-top: 12px; }
+    .b4 { background: #06d6a0; box-shadow: 0 0 12px 3px rgba(6, 214, 160, 0.75); animation-delay: 1.1s; margin-top: 9px; }
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .wrap { padding: 6px 16px 14px; }
+
+    /* Заголовок с градиентом */
     h1 {
-      margin: 6px 0 8px;
+      margin: 4px 0 8px;
       text-align: center;
-      font-size: 28px;
+      font-size: 31px;
+      font-weight: 800;
       line-height: 1.15;
+      letter-spacing: -0.3px;
     }
-    h1 span { color: #38bdf8; }
+    h1 .grad-text {
+      background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
     .subtitle {
-      margin: 0 auto 16px;
-      max-width: 340px;
+      margin: 0 auto 18px;
+      max-width: 330px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
+
+    /* Карточки игр с поддержкой картинок */
     .game-card {
       position: relative;
-      height: 150px;
-      border-radius: 18px;
+      height: 162px;
+      border-radius: 20px;
       overflow: hidden;
       margin-bottom: 14px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: var(--card);
       cursor: pointer;
       display: flex;
       align-items: flex-end;
       padding: 16px;
-      transition: transform 0.12s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .game-card:active { transform: scale(0.985); }
+    .game-card:active { transform: scale(0.98); border-color: rgba(56, 189, 248, 0.5); }
+    .game-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
     .game-card::after {
       content: "";
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.08) 25%, rgba(6,10,18,0.88) 100%);
+      background: linear-gradient(180deg, rgba(6,10,18,0.05) 28%, rgba(6,10,18,0.88) 100%);
       position: absolute;
+      z-index: 1;
     }
     .game-title {
       position: relative;
       z-index: 2;
       font-size: 24px;
       font-weight: 800;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
     }
-    .g-robux { background: radial-gradient(circle at 50% 35%, #3a3322, #111318 75%); }
+    /* Запасные фоны, если картинка не загрузилась */
+    .g-robux { background: radial-gradient(circle at 50% 35%, #3d3522, #111318 75%); }
     .g-adopt { background: linear-gradient(135deg, #5b8df6, #d982b8); }
-    .g-ps99  { background: linear-gradient(135deg, #1d4ed8, #0f172a); }
-    .g-gag   { background: linear-gradient(135deg, #15803d, #0f172a); }
+    .g-mm2   { background: linear-gradient(135deg, #7f1d1d, #1e1b4b); }
 
+    /* Отзывы */
     .section-title {
-      margin: 22px 0 6px;
+      margin: 24px 0 6px;
       text-align: center;
       font-size: 24px;
       font-weight: 800;
+    }
+    .section-title span {
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .section-sub {
       text-align: center;
@@ -152,24 +234,10 @@
       justify-content: space-between;
       margin-bottom: 12px;
     }
-    .quote-mark {
-      color: #22b8cf;
-      font-size: 28px;
-      line-height: 1;
-      font-weight: 900;
-    }
+    .quote-mark { color: #22d3ee; font-size: 28px; line-height: 1; font-weight: 900; }
     .stars { color: #fbbf24; font-size: 15px; letter-spacing: 1px; }
-    .review-text {
-      font-size: 15px;
-      line-height: 1.45;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-    .review-author {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .review-text { font-size: 15px; line-height: 1.45; margin-bottom: 16px; }
+    .review-author { display: flex; align-items: center; gap: 10px; }
     .review-avatar {
       width: 36px;
       height: 36px;
@@ -188,7 +256,6 @@
     .reviews-dots {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       margin: 12px auto 0;
       padding: 6px 12px;
@@ -203,96 +270,121 @@
       background: rgba(159, 176, 204, 0.35);
       transition: width 0.2s ease, background 0.2s ease;
     }
-    .review-dot.active {
-      width: 22px;
-      background: var(--text);
-    }
+    .review-dot.active { width: 22px; background: var(--text); }
 
+    /* Панели и кнопки внутри вкладок */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       margin-bottom: 12px;
     }
     .btn {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border: 0;
-      border-radius: 12px;
-      background: var(--accent);
+      border-radius: 14px;
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee);
       color: #06121a;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       cursor: pointer;
       margin-top: 10px;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
     }
     .view { display: none; }
     .view.active { display: block; }
 
+    /* Нижняя навигация как на dreampets.gg */
     .bottom-nav {
       position: fixed;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      z-index: 20;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 6px;
-      border-radius: 22px;
+      border-radius: 26px;
       background: var(--nav-bg);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
     .nav-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
       padding: 8px 4px;
-      border-radius: 16px;
-      font-size: 12px;
+      border-radius: 20px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .nav-btn.active {
-      background: var(--card-2);
-      color: var(--text);
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">🎅 Dream Pets</div>
+    <div class="brand">🎅 <span>Dream Pets</span></div>
     <div class="pill" id="userBadge">Гость</div>
   </div>
-  <div class="garland"></div>
+
+  <!-- Гирлянда -->
+  <div class="garland" aria-hidden="true">
+    <div class="bulb b1"></div>
+    <div class="bulb b2"></div>
+    <div class="bulb b3"></div>
+    <div class="bulb b4"></div>
+    <div class="bulb b1"></div>
+    <div class="bulb b2"></div>
+    <div class="bulb b3"></div>
+    <div class="bulb b4"></div>
+    <div class="bulb b1"></div>
+    <div class="bulb b2"></div>
+  </div>
 
   <main class="wrap">
     <section class="view active" id="view-market">
-      <h1>Выберите <span>игру</span></h1>
+      <h1>Выберите <span class="grad-text">игру</span></h1>
       <p class="subtitle">Лучший маркетплейс по предметам и робуксам с автоматической передачей и гарантией сделки</p>
 
       <div class="game-card g-robux" data-open-game="robux">
+        <img src="robux.jpg" alt="" onerror="this.remove()" />
         <div class="game-title">Робуксы</div>
       </div>
       <div class="game-card g-adopt" data-open-game="adopt_me">
+        <img src="adopt.jpg" alt="" onerror="this.remove()" />
         <div class="game-title">Adopt Me</div>
       </div>
-      <div class="game-card g-ps99" data-open-game="ps99">
-        <div class="game-title">Pet Simulator 99</div>
-      </div>
-      <div class="game-card g-gag" data-open-game="grow_a_garden">
-        <div class="game-title">Grow a Garden</div>
+      <div class="game-card g-mm2" data-open-game="mm2">
+        <img src="mm2.jpg" alt="" onerror="this.remove()" />
+        <div class="game-title">MM2</div>
       </div>
 
-      <div class="section-title">Нам <span style="color:#22b8cf;">доверяют</span></div>
-      <div class="section-sub">Отзывы покупателей из нашей группы ВКонтакте</div>
-      <a class="all-reviews-link" href="https://vk.com" target="_blank" rel="noopener">Все отзывы &gt;</a>
+      <div class="section-title">Нам <span>доверяют</span></div>
+      <div class="section-sub">Отзывы покупателей из нашей группы</div>
+      <a class="all-reviews-link" href="https://t.me/dreampetsgg" target="_blank" rel="noopener">Все отзывы &gt;</a>
 
       <div class="reviews" id="reviewsTrack"></div>
       <div class="reviews-dots-wrap">
@@ -329,18 +421,27 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="market"><span>🏠</span><span>Маркет</span></button>
-    <button class="nav-btn" data-tab="robux"><span>◎</span><span>Робуксы</span></button>
-    <button class="nav-btn" data-tab="qa"><span>?</span><span>Q&amp;A</span></button>
-    <button class="nav-btn" data-tab="profile"><span>👤</span><span>Профиль</span></button>
+    <button class="nav-btn active" data-tab="market">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Маркет</span>
+    </button>
+    <button class="nav-btn" data-tab="robux">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+      <span>Робуксы</span>
+    </button>
+    <button class="nav-btn" data-tab="qa">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 1.9"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      <span>Q&amp;A</span>
+    </button>
+    <button class="nav-btn" data-tab="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>Профиль</span>
+    </button>
   </nav>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     const user = tg?.initDataUnsafe?.user;
     const nickname = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Гость";
@@ -351,14 +452,9 @@
       `ID: <b>${user?.id ?? "—"}</b>`;
 
     const tabMap = {
-      home: "market",
-      market: "market",
-      wallet: "robux",
-      robux: "robux",
-      deals: "qa",
-      support: "qa",
-      how_it_works: "qa",
-      qa: "qa",
+      home: "market", market: "market",
+      wallet: "robux", robux: "robux",
+      deals: "qa", support: "qa", how_it_works: "qa", qa: "qa",
       profile: "profile",
     };
 
@@ -403,7 +499,6 @@
       { name: "Елена С.", date: "28 окт в 15:50", text: "Очень давно заказываю робуксы здесь. Всегда без проблем." },
       { name: "Наталья Д.", date: "21 ноя в 15:32", text: "Всё пришло, спасибо большое, буду пользоваться сайтом ещё." },
       { name: "Ольга К.", date: "12 окт в 18:10", text: "Заказ пришёл в тот же день, поддержка ответила быстро." },
-      { name: "Андрей П.", date: "3 сен в 11:05", text: "Удобный сервис, всё понятно. Робуксы получил без задержек." },
     ];
 
     const reviewsTrack = document.getElementById("reviewsTrack");
@@ -413,43 +508,34 @@
       const initials = (name) =>
         name.split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
 
-      reviewsTrack.innerHTML = reviewsData
-        .map(
-          (r) => `
-          <article class="review-card">
-            <div class="review-top">
-              <span class="quote-mark">“</span>
-              <span class="stars">★★★★★</span>
+      reviewsTrack.innerHTML = reviewsData.map((r) => `
+        <article class="review-card">
+          <div class="review-top">
+            <span class="quote-mark">“</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <div class="review-text">${r.text}</div>
+          <div class="review-author">
+            <div class="review-avatar">${initials(r.name)}</div>
+            <div>
+              <div class="review-name">${r.name}</div>
+              <div class="review-date">${r.date}</div>
             </div>
-            <div class="review-text">${r.text}</div>
-            <div class="review-author">
-              <div class="review-avatar">${initials(r.name)}</div>
-              <div>
-                <div class="review-name">${r.name}</div>
-                <div class="review-date">${r.date}</div>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+          </div>
+        </article>
+      `).join("");
 
       reviewsDots.innerHTML = reviewsData
-        .map((_, i) => `<span class="review-dot ${i === 0 ? "active" : ""}"></span>`)
-        .join("");
+        .map((_, i) => `<span class="review-dot ${i === 0 ? "active" : ""}"></span>`).join("");
 
       const dots = [...reviewsDots.querySelectorAll(".review-dot")];
-      reviewsTrack.addEventListener(
-        "scroll",
-        () => {
-          const card = reviewsTrack.querySelector(".review-card");
-          if (!card) return;
-          const step = card.offsetWidth + 12;
-          const idx = Math.min(dots.length - 1, Math.max(0, Math.round(reviewsTrack.scrollLeft / step)));
-          dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-        },
-        { passive: true }
-      );
+      reviewsTrack.addEventListener("scroll", () => {
+        const card = reviewsTrack.querySelector(".review-card");
+        if (!card) return;
+        const step = card.offsetWidth + 12;
+        const idx = Math.min(dots.length - 1, Math.max(0, Math.round(reviewsTrack.scrollLeft / step)));
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      }, { passive: true });
     }
 
     const initialSection = new URLSearchParams(location.search).get("section");
