@@ -18,7 +18,7 @@
       --muted: #93a4c2;
       --accent: #38bdf8;
       --accent-2: #22d3ee;
-      --nav-bg: rgba(15, 23, 42, 0.9);
+      --nav-bg: rgba(15, 23, 42, 0.92);
       --border: rgba(255, 255, 255, 0.08);
     }
     body.theme-light {
@@ -28,7 +28,7 @@
       --card-2: #edf2f9;
       --text: #0f172a;
       --muted: #475569;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.94);
       --border: rgba(15, 23, 42, 0.1);
     }
     @media (prefers-color-scheme: light) {
@@ -39,7 +39,7 @@
         --card-2: #edf2f9;
         --text: #0f172a;
         --muted: #475569;
-        --nav-bg: rgba(255, 255, 255, 0.92);
+        --nav-bg: rgba(255, 255, 255, 0.94);
         --border: rgba(15, 23, 42, 0.1);
         background: radial-gradient(circle at 50% 0%, #dbeafe 0%, var(--bg) 52%);
       }
@@ -47,7 +47,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 156px;
+      padding: 0 0 164px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at 50% 0%, #142744 0%, var(--bg) 48%);
       color: var(--text);
@@ -56,10 +56,12 @@
     }
     body.theme-light { background: radial-gradient(circle at 50% 0%, #dbeafe 0%, var(--bg) 52%); }
 
+    .bg-flakes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .bg-flake { position: absolute; color: rgba(148, 163, 184, 0.14); user-select: none; }
     .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 25; overflow: hidden; }
     .snowflake {
-      position: absolute; top: -24px; color: rgba(224, 242, 254, 0.78);
-      font-size: 12px; line-height: 1; user-select: none; animation: snowfall linear infinite;
+      position: absolute; top: -24px; color: rgba(224, 242, 254, 0.8);
+      font-size: 13px; line-height: 1; user-select: none; animation: snowfall linear infinite;
     }
     @keyframes snowfall {
       0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
@@ -76,9 +78,9 @@
     .brand {
       position: relative; display: inline-flex; align-items: baseline;
       font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: 25px;
-      letter-spacing: -0.3px; line-height: 1; padding-left: 4px; user-select: none; flex-shrink: 0;
+      letter-spacing: -0.3px; line-height: 1; padding-left: 2px; user-select: none; flex-shrink: 0;
     }
-    .santa-hat { position: absolute; top: -14px; left: -9px; width: 28px; height: 22px; z-index: 2; pointer-events: none; }
+    .santa-hat { position: absolute; top: -15px; left: -10px; width: 29px; height: 23px; z-index: 2; pointer-events: none; }
     .brand .letter-grad {
       background: linear-gradient(135deg, #2563eb 0%, #38bdf8 48%, #7dd3fc 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
@@ -87,13 +89,13 @@
     .brand .brand-space { width: 6px; display: inline-block; }
 
     .game-switcher-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 8px 4px 4px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px 4px 4px; border-radius: 999px;
       background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); cursor: pointer; flex-shrink: 0;
     }
-    .game-switcher-thumb { width: 30px; height: 30px; border-radius: 10px; object-fit: cover; background: var(--card); display: block; }
-    .game-switcher-arrows { display: flex; flex-direction: column; line-height: 0.85; font-size: 9px; color: var(--muted); font-weight: 800; }
+    .game-switcher-thumb { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--card); display: block; }
+    .game-switcher-arrows { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); }
 
     .cart-pill-btn {
       position: relative; display: inline-flex; align-items: center; gap: 7px;
@@ -122,7 +124,7 @@
     .b-red { background: #f87171; box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.78); animation-delay: 1.6s; }
     @keyframes twinkle { 0% { opacity: 0.72; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
 
-    .winter-bg { position: relative; padding: 6px 18px 14px; }
+    .winter-bg { position: relative; padding: 6px 18px 14px; z-index: 2; }
     .wrap-inner { position: relative; z-index: 2; }
 
     h1 { margin: 4px 0 8px; text-align: center; font-size: 31px; font-weight: 800; line-height: 1.15; }
@@ -164,7 +166,7 @@
     .robux-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin: 14px 0 18px; }
     .robux-tab { border: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; padding: 10px 8px; border-radius: 999px; cursor: pointer; }
     .robux-tab.active { background: var(--card-2); color: var(--text); }
-    .robux-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); }
+    .robux-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
     .robux-input-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
     .robux-input-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
     .robux-input-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -176,45 +178,73 @@
     .quick-amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 16px; }
     .quick-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--text); border-radius: 999px; padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .quick-btn.active { background: #38bdf8; color: #06121a; border-color: #38bdf8; }
-    .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .gift-card { position: relative; background: var(--card-2); border: 2px solid var(--border); border-radius: 18px; padding: 18px 10px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
-    .gift-card.selected { border-color: #38bdf8; }
-    .gift-check { display: none; position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #38bdf8; color: #06121a; font-size: 13px; font-weight: 900; place-items: center; }
+
+    .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .gift-card {
+      position: relative; background: var(--card-2); border: 2px solid var(--border);
+      border-radius: 20px; padding: 20px 12px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .gift-card.selected { border-color: #3b82f6; box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45); }
+    .gift-check {
+      display: none; position: absolute; top: 10px; right: 10px; width: 22px; height: 22px;
+      border-radius: 50%; background: #3b82f6; color: #fff; font-size: 12px; font-weight: 900; place-items: center;
+    }
     .gift-card.selected .gift-check { display: grid; }
-    .gift-amount { font-size: 21px; font-weight: 800; }
-    .gift-price { background: rgba(56, 189, 248, 0.16); color: var(--text); font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
-    .gift-card.selected .gift-price { background: #38bdf8; color: #06121a; }
-    .missing-row { display: none; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; color: #fbbf24; margin: 4px 2px 14px; }
+    .robux-coin { width: 34px; height: 34px; display: block; }
+    .gift-amount { font-size: 21px; font-weight: 900; letter-spacing: -0.3px; }
+    .gift-price { background: rgba(148, 163, 184, 0.14); color: var(--text); font-size: 14px; font-weight: 800; padding: 6px 15px; border-radius: 999px; }
+    .gift-card.selected .gift-price { background: #3b82f6; color: #fff; }
+    .instant-delivery {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 14px; font-weight: 700; color: #34d399; margin: 2px 2px 14px;
+    }
+    .missing-row { display: none; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; color: #fbbf24; margin: 2px 2px 12px; }
     .missing-row.show { display: flex; }
-    .primary-action-btn { width: 100%; border: 0; border-radius: 16px; padding: 15px 16px; background: linear-gradient(90deg, #38bdf8, #60a5fa); color: #06121a; font-size: 17px; font-weight: 800; cursor: pointer; }
+    .primary-action-btn { width: 100%; border: 0; border-radius: 16px; padding: 15px 16px; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
     .primary-action-btn.disabled-btn { opacity: 0.45; cursor: not-allowed; }
 
     .prof-title { font-size: 28px; font-weight: 800; margin: 6px 0 14px; }
     .prof-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 16px; margin-bottom: 14px; }
     .prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-    .prof-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; font-size: 22px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
-    .prof-name { font-size: 21px; font-weight: 800; }
+    .prof-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; font-size: 23px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .prof-name { font-size: 22px; font-weight: 800; }
     .prof-id-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .copy-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 2px 6px; font-size: 12px; font-weight: 700; }
-    .bal-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 10px; }
+    .copy-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 2px 4px; display: inline-flex; align-items: center; }
+
+    .bal-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
     .bal-box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .bal-box-label { font-size: 13px; color: var(--muted); }
-    .bal-box-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
-    .bal-frozen-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
-    .prof-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .btn-topup { border: 0; border-radius: 14px; padding: 13px 12px; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .btn-withdraw { border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px; background: var(--card-2); color: var(--text); font-weight: 700; font-size: 15px; cursor: pointer; }
+    .bal-box-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .bal-box-val { font-size: 30px; font-weight: 900; margin-top: 6px; letter-spacing: -0.4px; }
+    .bal-frozen-val { font-size: 22px; font-weight: 900; }
+    .bal-frozen-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+    .prof-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .btn-topup {
+      border: 0; border-radius: 16px; padding: 14px 14px;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff;
+      font-weight: 800; font-size: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+    .btn-withdraw {
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px 14px;
+      background: var(--card-2); color: var(--text);
+      font-weight: 800; font-size: 16px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
 
     .prof-group-title { font-size: 15px; font-weight: 700; color: var(--muted); margin: 18px 0 8px 2px; display: flex; justify-content: space-between; align-items: center; }
     .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
     .list-row:last-child { border-bottom: 0; }
-    .list-row-left { display: flex; align-items: center; gap: 12px; }
-    .row-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 14px; font-weight: 800; background: var(--card-2); color: #38bdf8; }
-    .row-val { font-size: 14px; color: var(--muted); max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .edit-chip { border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.14); color: #38bdf8; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .list-row-left { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .row-ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--card-2); color: var(--text); flex-shrink: 0; }
+    .row-ico.ico-green { background: #10b981; color: #fff; }
+    .row-ico.ico-blue { background: #3b82f6; color: #fff; }
+    .row-val { font-size: 14px; color: var(--muted); max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .edit-chip { border: 0; background: var(--card-2); color: var(--text); border-radius: 12px; padding: 7px 13px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .theme-switch { display: inline-flex; background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
-    .theme-btn { border: 0; background: transparent; color: var(--muted); border-radius: 999px; width: 34px; height: 28px; cursor: pointer; font-size: 13px; }
-    .theme-btn.active { background: #38bdf8; color: #06121a; font-weight: 800; }
+    .theme-btn { border: 0; background: transparent; color: var(--muted); border-radius: 999px; width: 38px; height: 30px; cursor: pointer; display: grid; place-items: center; }
+    .theme-btn.active { background: rgba(148, 163, 184, 0.28); color: var(--text); }
 
     .rep-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
     .rep-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -224,12 +254,12 @@
     .rep-bar > i { display: block; height: 100%; background: #10b981; border-radius: 999px; }
     .rep-sub { font-size: 13px; color: var(--muted); }
 
-    .history-list { margin-top: 10px; }
-    .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .history-list { margin-top: 8px; }
+    .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .tx-item:last-child { border-bottom: 0; }
     .tx-plus { color: #34d399; font-weight: 800; }
     .tx-minus { color: #f87171; font-weight: 800; }
-    .tx-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tx-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
     .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 12px; }
     .cat-actions { display: flex; align-items: center; gap: 8px; }
@@ -239,7 +269,7 @@
     .cat-search { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px; }
     .lot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .lot-card-mm2 { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .lot-thumb-mm2 { position: relative; aspect-ratio: 1 / 1.08; border-radius: 16px; background: var(--card-2); overflow: hidden; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #38bdf8; }
+    .lot-thumb-mm2 { position: relative; aspect-ratio: 1 / 1.08; border-radius: 16px; background: var(--card-2); overflow: hidden; display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #38bdf8; }
     .lot-thumb-mm2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .seller-timer-pill { position: absolute; top: 8px; right: 8px; font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: rgba(11, 20, 36, 0.88); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); font-variant-numeric: tabular-nums; }
     .lot-rarity { font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #a78bfa; display: flex; align-items: center; gap: 5px; }
@@ -250,7 +280,7 @@
     .lot-from { font-size: 11px; color: var(--muted); margin-right: 3px; }
     .lot-price-mm2 { font-size: 14px; font-weight: 800; color: var(--text); }
     .lot-plus-btn { width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
-    .lot-plus-btn.own-lot { opacity: 0.4; cursor: not-allowed; }
+    .lot-plus-btn.own-lot, .lot-plus-btn.in-cart { opacity: 0.55; background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .lot-remove-btn { width: 34px; height: 34px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.12); color: #f87171; font-size: 14px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
     .buyer-rating-card, .sell-header-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
@@ -260,7 +290,7 @@
     .sell-section-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 2px 10px; font-size: 15px; font-weight: 800; }
     .sell-count { color: var(--muted); font-weight: 700; }
     .empty-deals-box { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px 18px; text-align: center; margin-top: 12px; }
-    .empty-deals-ico { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 14px; background: var(--card-2); display: grid; place-items: center; font-size: 20px; font-weight: 800; color: var(--muted); }
+    .empty-deals-ico { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 14px; background: var(--card-2); display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--muted); }
     .deal-card { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
     .deal-timer-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
 
@@ -280,23 +310,15 @@
     .chat-send-btn { border: 0; border-radius: 14px; padding: 0 16px; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; font-weight: 800; cursor: pointer; }
     .delivered-disabled-btn { width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; background: rgba(56, 189, 248, 0.22); color: rgba(243, 247, 255, 0.65); font-size: 15px; font-weight: 800; cursor: not-allowed; }
 
-    /* Блюр-шторка выбора игры с уменьшенными иконками */
     .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(4, 10, 20, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); align-items: flex-end; justify-content: center; padding: 0; }
     .modal-backdrop.center-modal { align-items: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
 
-    .game-sheet-box {
-      width: 100%; max-width: 520px; background: var(--card); border-top: 1px solid var(--border);
-      border-radius: 26px 26px 0 0; padding: 10px 16px 26px;
-    }
+    .game-sheet-box { width: 100%; max-width: 520px; background: var(--card); border-top: 1px solid var(--border); border-radius: 26px 26px 0 0; padding: 10px 16px 26px; }
     .sheet-handle { width: 42px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); margin: 0 auto 12px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-close-btn { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--card-2); color: var(--text); font-weight: 800; cursor: pointer; }
-    .game-pick-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      width: 100%; padding: 9px 12px; border-radius: 15px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 8px;
-    }
+    .game-pick-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 15px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
     .game-pick-left { display: flex; align-items: center; gap: 10px; }
     .game-pick-btn img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
     .game-pick-check { color: #38bdf8; font-size: 16px; font-weight: 900; display: none; }
@@ -322,13 +344,16 @@
     .cart-insufficient.show { display: block; }
 
     .floating-cart-bar {
-      position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 44;
+      position: fixed; left: 12px; right: 12px; bottom: 86px; z-index: 44;
       display: none; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 16px; border-radius: 18px; border: 0; cursor: pointer;
-      background: linear-gradient(90deg, #2563eb, #38bdf8); color: #fff; font-weight: 800;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      padding: 13px 18px; border-radius: 22px; border: 0; cursor: pointer;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa); color: #fff; font-weight: 800;
+      box-shadow: 0 12px 26px rgba(59, 130, 246, 0.36);
     }
     .floating-cart-bar.show { display: flex; }
+    .float-cart-left { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; }
+    .float-cart-pill { background: rgba(255, 255, 255, 0.24); padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 800; }
+    .float-cart-right { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
     .btn { width: 100%; padding: 13px 16px; border: 0; border-radius: 14px; background: linear-gradient(90deg, #0ea5e9, #22d3ee); color: #06121a; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: 10px; }
@@ -351,26 +376,34 @@
   </style>
 </head>
 <body>
+  <div class="bg-flakes" id="bgFlakes" aria-hidden="true"></div>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <div class="topbar">
     <div class="topbar-left">
       <div class="brand">
         <svg class="santa-hat" viewBox="0 0 64 48" fill="none" aria-hidden="true">
-          <path d="M16 26C21 11 33 4 46 8C42 12 41 18 44 26H16Z" fill="#DC2626"/>
-          <rect x="12" y="23" width="35" height="9" rx="4.5" transform="rotate(-10 12 23)" fill="#F8FAFC"/>
-          <circle cx="10" cy="28" r="5" fill="#FFFFFF"/>
+          <path d="M14 27C19 10 33 3 47 8C42 13 41 19 45 27H14Z" fill="#DC2626"/>
+          <rect x="10" y="24" width="37" height="9" rx="4.5" transform="rotate(-10 10 24)" fill="#F8FAFC"/>
+          <circle cx="9" cy="29" r="5" fill="#FFFFFF"/>
         </svg>
         <span class="letter-grad">D</span><span class="letter-white">ream</span><span class="brand-space"></span><span class="letter-grad">P</span><span class="letter-white">ets</span>
       </div>
       <button class="game-switcher-btn" id="gameSwitcherBtn" type="button" title="Выберите игру">
         <img class="game-switcher-thumb" id="headerGameThumb" src="adopt.jpg" alt="Adopt me" onerror="this.onerror=null;this.src='mm2.jpg';" />
-        <span class="game-switcher-arrows">^<br>v</span>
+        <span class="game-switcher-arrows" aria-hidden="true">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5L6 2L9 5"/>
+            <path d="M3 9L6 12L9 9"/>
+          </svg>
+        </span>
       </button>
     </div>
     <button class="cart-pill-btn" id="openCartBtn" type="button">
       <span class="cart-badge" id="cartBadge">0</span>
-      <span>[bag]</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+      </svg>
       <span id="cartTotalHeader">0 ₽</span>
     </button>
   </div>
@@ -425,7 +458,7 @@
           <div class="buyer-rating-card">
             <div class="buyer-rating-top"><span>Рейтинг покупателя</span><b id="gameBuyerRating">7.00</b></div>
           </div>
-          <button class="primary-action-btn" id="withdrawAllDealsBtn" type="button" style="margin-bottom:14px;">v Вывести всё</button>
+          <button class="primary-action-btn" id="withdrawAllDealsBtn" type="button" style="margin-bottom:14px;">Вывести всё</button>
           <div id="activeDealsList"></div>
           <div class="empty-deals-box" id="emptyDealsBox" style="display:none;">
             <div class="empty-deals-ico">[]</div>
@@ -440,7 +473,7 @@
             <div>
               <div style="font-size:13px;color:var(--muted);">Рейтинг продавца</div>
               <div class="sell-rating-val" id="gameSellerRating">7.00</div>
-              <div class="sell-rating-sub">* Без ограничений</div>
+              <div class="sell-rating-sub">Без ограничений</div>
             </div>
             <span class="rep-badge">Макс. 7.00</span>
           </div>
@@ -492,7 +525,11 @@
         <div id="rtab-gift" style="display:none;">
           <div class="robux-card">
             <div class="gift-grid" id="giftGrid"></div>
-            <div class="missing-row" id="giftMissingRow"><span>Не хватает</span><span id="giftMissingAmount">0 ₽</span></div>
+            <div class="instant-delivery">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span>Моментальная доставка</span>
+            </div>
+            <div class="missing-row" id="giftMissingRow"><span>Не хватает</span><span id="giftMissingAmount">0.00 ₽</span></div>
             <button class="primary-action-btn" id="giftActionBtn" type="button">Купить</button>
           </div>
         </div>
@@ -513,57 +550,143 @@
             <div class="prof-avatar" id="profAvatar">П</div>
             <div>
               <div class="prof-name" id="profNickname">Пользователь</div>
-              <div class="prof-id-row"><span id="profIdText">ID: —</span><button class="copy-btn" id="copyIdBtn" title="Скопировать ID">[copy]</button></div>
+              <div class="prof-id-row">
+                <span id="profIdText">ID: —</span>
+                <button class="copy-btn" id="copyIdBtn" title="Скопировать ID" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
-          <div class="bal-box"><div class="bal-box-label">Баланс (доступный)</div><div class="bal-box-val" id="profBalance">0 ₽</div></div>
+
           <div class="bal-box">
-            <div class="bal-box-top"><span class="bal-box-label">* Замороженный баланс</span><b id="profFrozen">0 ₽</b></div>
-            <div class="bal-frozen-note">До подтверждения — сумма заказа. В удержании: <b id="profHold">0 ₽</b>.</div>
+            <div class="bal-box-label">Баланс</div>
+            <div class="bal-box-val" id="profBalance">0 ₽</div>
+            <div class="prof-actions">
+              <button class="btn-topup" id="profTopupBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Пополнить</span>
+              </button>
+              <button class="btn-withdraw" id="profWithdrawBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                <span>Вывести</span>
+              </button>
+            </div>
           </div>
-          <div class="prof-actions">
-            <button class="btn-topup" id="profTopupBtn" type="button">+ Пополнить</button>
-            <button class="btn-withdraw" id="profWithdrawBtn" type="button">^ Вывести</button>
+
+          <div class="bal-box">
+            <div class="bal-box-top">
+              <span class="bal-box-label">Замороженный баланс (продажи)</span>
+              <b class="bal-frozen-val" id="profFrozen">0 ₽</b>
+            </div>
+            <div class="prof-actions">
+              <button class="btn-withdraw" id="profHoldInfoBtn" type="button" style="grid-column: 1 / -1; justify-content: space-between;">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                  <span>В удержании</span>
+                </span>
+                <b id="profHold">0 ₽</b>
+              </button>
+            </div>
+            <div class="bal-frozen-note">Средства от продаж замораживаются до подтверждения передачи покупателю.</div>
           </div>
         </div>
 
         <div class="prof-group-title">Контакты</div>
         <div class="prof-card" style="padding:0;">
-          <div class="list-row"><div class="list-row-left"><span class="row-ico">@</span><span>E-mail</span></div><div style="display:flex;align-items:center;gap:8px;"><span class="row-val" id="emailVal">Не указан</span><button class="edit-chip" data-edit="email" type="button">Изменить</button></div></div>
-          <div class="list-row"><div class="list-row-left"><span class="row-ico">#</span><span>Roblox</span></div><div style="display:flex;align-items:center;gap:8px;"><span class="row-val" id="robloxVal">Не указан</span><button class="edit-chip" data-edit="roblox" type="button">Изменить</button></div></div>
+          <div class="list-row">
+            <div class="list-row-left">
+              <span class="row-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <span>E-mail</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="row-val" id="emailVal">Не указан</span>
+              <button class="edit-chip" data-edit="email" type="button">Изменить</button>
+            </div>
+          </div>
+          <div class="list-row">
+            <div class="list-row-left">
+              <span class="row-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M8 12h4M10 10v4"/><circle cx="16.5" cy="12" r="1"/></svg>
+              </span>
+              <span>Roblox</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="row-val" id="robloxVal">Не установлен</span>
+              <button class="edit-chip" data-edit="roblox" type="button">Указать</button>
+            </div>
+          </div>
         </div>
 
         <div class="prof-group-title">Аккаунт</div>
         <div class="prof-card" style="padding:0;">
-          <div class="list-row"><div class="list-row-left"><span class="row-ico">D</span><span>Регистрация</span></div><span class="row-val" id="regDateVal">—</span></div>
           <div class="list-row">
-            <div class="list-row-left"><span class="row-ico">T</span><span>Тема оформления</span></div>
+            <div class="list-row-left">
+              <span class="row-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              </span>
+              <span>Регистрация</span>
+            </div>
+            <span class="row-val" id="regDateVal">—</span>
+          </div>
+          <div class="list-row">
+            <div class="list-row-left">
+              <span class="row-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-5.5-4.5-10-10-10z"/></svg>
+              </span>
+              <span>Тема оформления</span>
+            </div>
             <div class="theme-switch">
-              <button class="theme-btn" data-theme="light" type="button" title="Светлая">L</button>
-              <button class="theme-btn active" data-theme="system" type="button" title="По умолчанию">A</button>
-              <button class="theme-btn" data-theme="dark" type="button" title="Тёмная">D</button>
+              <button class="theme-btn" data-theme="light" type="button" title="Светлая">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              </button>
+              <button class="theme-btn active" data-theme="system" type="button" title="По умолчанию">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </button>
+              <button class="theme-btn" data-theme="dark" type="button" title="Тёмная">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="prof-group-title"><span>Репутация</span><span style="font-size:12px;">Макс. 7.00</span></div>
-        <div class="rep-card"><div class="rep-top"><span>Покупатель</span><span class="rep-badge">* Без ограничений</span></div><div class="rep-score" id="buyerScore">7.00</div><div class="rep-bar"><i id="buyerBar" style="width:100%;"></i></div><div class="rep-sub">Максимум 7.00 балла</div></div>
-        <div class="rep-card"><div class="rep-top"><span>Продавец</span><span class="rep-badge">* Без ограничений</span></div><div class="rep-score" id="sellerScore">7.00</div><div class="rep-bar"><i id="sellerBar" style="width:100%;"></i></div><div class="rep-sub">Максимум 7.00 балла</div></div>
+        <div class="rep-card"><div class="rep-top"><span>Покупатель</span><span class="rep-badge">Без ограничений</span></div><div class="rep-score" id="buyerScore">7.00</div><div class="rep-bar"><i id="buyerBar" style="width:100%;"></i></div><div class="rep-sub">Максимум 7.00 балла</div></div>
+        <div class="rep-card"><div class="rep-top"><span>Продавец</span><span class="rep-badge">Без ограничений</span></div><div class="rep-score" id="sellerScore">7.00</div><div class="rep-bar"><i id="sellerBar" style="width:100%;"></i></div><div class="rep-sub">Максимум 7.00 балла</div></div>
 
         <div class="prof-group-title">История</div>
         <div class="prof-card" style="padding:0;">
-          <div class="list-row" id="openDepositsRow" style="cursor:pointer;"><div class="list-row-left"><span class="row-ico">+</span><span>Пополнения</span></div><span style="color:var(--muted);">&gt;</span></div>
-          <div class="list-row" id="openWithdrawsRow" style="cursor:pointer;"><div class="list-row-left"><span class="row-ico">-</span><span>Выплаты</span></div><span style="color:var(--muted);">&gt;</span></div>
+          <div class="list-row" id="openDepositsRow" style="cursor:pointer;">
+            <div class="list-row-left">
+              <span class="row-ico ico-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <span>Пополнения</span>
+            </div>
+            <span style="color:var(--muted);">&gt;</span>
+          </div>
+          <div class="list-row" id="openWithdrawsRow" style="cursor:pointer;">
+            <div class="list-row-left">
+              <span class="row-ico ico-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+              <span>Выплаты</span>
+            </div>
+            <span style="color:var(--muted);">&gt;</span>
+          </div>
         </div>
         <div class="prof-card" id="historyCard">
-          <div style="font-weight:700;margin-bottom:6px;" id="historyTitle">Пополнения и продажи</div>
+          <div style="font-weight:800;font-size:17px;margin-bottom:4px;" id="historyTitle">Пополнения и продажи</div>
           <div class="history-list" id="historyList"></div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Блюр-шторка выбора игры с уменьшенными картинками -->
   <div class="modal-backdrop" id="gamePickerModal">
     <div class="game-sheet-box">
       <div class="sheet-handle"></div>
@@ -588,7 +711,6 @@
     </div>
   </div>
 
-  <!-- Корзина -->
   <div class="modal-backdrop center-modal" id="cartModal">
     <div class="cart-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -610,7 +732,6 @@
     </div>
   </div>
 
-  <!-- Редактирование контакта -->
   <div class="modal-backdrop center-modal" id="editModal">
     <div class="modal-box">
       <div style="font-weight:800;font-size:17px;" id="modalTitle">Изменить</div>
@@ -622,7 +743,6 @@
     </div>
   </div>
 
-  <!-- Выставление предмета (без Коллекции, с иконкой игры и комиссией 10%) -->
   <div class="modal-backdrop center-modal" id="sellModal">
     <div class="sell-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -650,10 +770,13 @@
     </div>
   </div>
 
-  <!-- Плавающая полоса корзины -->
   <button class="floating-cart-bar" id="floatingCartBar" type="button">
-    <span>[bag] Корзина <b id="floatCartCount">0 шт</b></span>
-    <span id="floatCartSum">0 ₽ &gt;</span>
+    <span class="float-cart-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      <span>Корзина</span>
+      <span class="float-cart-pill" id="floatCartCount">0 шт</span>
+    </span>
+    <span class="float-cart-right"><span id="floatCartSum">0 ₽</span><span>&gt;</span></span>
   </button>
 
   <nav class="bottom-nav" id="bottomNav">
@@ -680,11 +803,11 @@
     const numParam = (k, def) => { const v = parseFloat(params.get(k)); return Number.isFinite(v) ? v : def; };
 
     const user = tg?.initDataUnsafe?.user;
-    const nickname = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : (params.get("name") || "Гость");
+    const nickname = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : (params.get("name") || "wexseq");
     const sellerHandle = user?.username ? `@${user.username}` : nickname;
     const userId = user?.id ?? (params.get("uid") || "guest");
 
-    document.getElementById("profAvatar").textContent = (nickname[0] || "П").toUpperCase();
+    document.getElementById("profAvatar").textContent = (nickname[0] || "W").toUpperCase();
     document.getElementById("profNickname").textContent = nickname;
     document.getElementById("profIdText").textContent = `ID: ${userId}`;
     document.getElementById("copyIdBtn").addEventListener("click", () => {
@@ -701,9 +824,9 @@
     }
     document.getElementById("regDateVal").textContent = regDate;
 
-    const isWexseq = String(user?.username || "").trim().toLowerCase().replace(/^@/, "") === "wexseq";
+    const isWexseq = String(user?.username || nickname || "").trim().toLowerCase().replace(/^@/, "") === "wexseq";
     const BALANCE_KEY = `dp_balance_${userId}`;
-    const FROZEN_KEY = `dp_frozen_${userId}`;
+    const SELLER_FROZEN_KEY = `dp_seller_frozen_${userId}`;
     const VIP_SEED_KEY = `dp_vip_wexseq_seeded_${userId}`;
 
     let liveBalance = (() => {
@@ -714,18 +837,18 @@
       }
       return Number.isFinite(s) ? s : Math.max(0, numParam("balance", 0));
     })();
-    let liveFrozen = (() => {
-      const s = parseFloat(localStorage.getItem(FROZEN_KEY));
-      return Number.isFinite(s) ? s : Math.max(0, numParam("frozen", 0));
+    let sellerFrozen = (() => {
+      const s = parseFloat(localStorage.getItem(SELLER_FROZEN_KEY));
+      return Number.isFinite(s) ? s : 0;
     })();
     const userHold = Math.max(0, numParam("hold", 0));
     const userWithdraw = Math.max(0, numParam("withdraw", 0));
 
     const fmtRub = (v) => `${Number(v).toFixed(2).replace(/\.00$/, "")} ₽`;
     function syncBalanceUI() {
-      try { localStorage.setItem(BALANCE_KEY, String(liveBalance)); localStorage.setItem(FROZEN_KEY, String(liveFrozen)); } catch (_) {}
+      try { localStorage.setItem(BALANCE_KEY, String(liveBalance)); localStorage.setItem(SELLER_FROZEN_KEY, String(sellerFrozen)); } catch (_) {}
       document.getElementById("profBalance").textContent = fmtRub(liveBalance);
-      document.getElementById("profFrozen").textContent = fmtRub(liveFrozen);
+      document.getElementById("profFrozen").textContent = fmtRub(sellerFrozen);
       document.getElementById("profHold").textContent = fmtRub(userHold);
       updateGiftFooter();
       renderCartUI();
@@ -762,7 +885,7 @@
     const emailVal = document.getElementById("emailVal");
     const robloxVal = document.getElementById("robloxVal");
     emailVal.textContent = localStorage.getItem(emailKey) || "Не указан";
-    robloxVal.textContent = localStorage.getItem(robloxKey) || "Не указан";
+    robloxVal.textContent = localStorage.getItem(robloxKey) || "Не установлен";
 
     let editingField = null;
     const editModal = document.getElementById("editModal");
@@ -779,7 +902,7 @@
     document.getElementById("modalSave").addEventListener("click", () => {
       const val = editInput.value.trim();
       if (editingField === "email") { localStorage.setItem(emailKey, val); emailVal.textContent = val || "Не указан"; }
-      else { localStorage.setItem(robloxKey, val); robloxVal.textContent = val || "Не указан"; }
+      else { localStorage.setItem(robloxKey, val); robloxVal.textContent = val || "Не установлен"; }
       tg?.sendData?.(JSON.stringify({ action: "update_contact", field: editingField, value: val }));
       editModal.classList.remove("open");
     });
@@ -928,7 +1051,7 @@
       const inCatalog = document.getElementById("view-catalog").classList.contains("active");
       floatingCartBar.classList.toggle("show", inCatalog && count > 0);
       document.getElementById("floatCartCount").textContent = `${count} шт`;
-      document.getElementById("floatCartSum").textContent = `${fmtRub(sum)} >`;
+      document.getElementById("floatCartSum").textContent = fmtRub(sum);
 
       document.getElementById("cartSumText").textContent = fmtRub(sum);
       document.getElementById("cartCountText").textContent = `${count} ${count === 1 ? "предмет" : (count >= 2 && count <= 4 ? "предмета" : "предметов")}`;
@@ -955,9 +1078,7 @@
               <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name}</div>
               <div style="font-size:12px;color:var(--muted);">${gameMeta[it.game]?.title || it.game} · ${it.sellerNick}</div>
               <div class="cart-qty-controls">
-                <button class="cart-qty-btn" data-cart-dec="${it.id}" type="button">-</button>
-                <span style="font-weight:800;font-size:13px;">${it.qty}</span>
-                <button class="cart-qty-btn" data-cart-inc="${it.id}" type="button">+</button>
+                <span style="font-size:12px;color:var(--muted);">1 шт (уникальный лот)</span>
                 <button class="cart-qty-btn" data-cart-del="${it.id}" type="button" style="color:#f87171;">x</button>
               </div>
             </div>
@@ -965,22 +1086,9 @@
           <div style="font-weight:800;font-size:14px;white-space:nowrap;">${fmtRub(it.price * it.qty)}</div>
         </div>`).join("");
 
-      listEl.querySelectorAll("[data-cart-dec]").forEach((b) => b.addEventListener("click", () => {
-        const it = cartItems.find((x) => String(x.id) === String(b.dataset.cartDec));
-        if (!it) return;
-        it.qty -= 1;
-        if (it.qty <= 0) cartItems = cartItems.filter((x) => x !== it);
-        saveCart(); renderCartUI();
-      }));
-      listEl.querySelectorAll("[data-cart-inc]").forEach((b) => b.addEventListener("click", () => {
-        const it = cartItems.find((x) => String(x.id) === String(b.dataset.cartInc));
-        if (!it) return;
-        it.qty += 1;
-        saveCart(); renderCartUI();
-      }));
       listEl.querySelectorAll("[data-cart-del]").forEach((b) => b.addEventListener("click", () => {
         cartItems = cartItems.filter((x) => String(x.id) !== String(b.dataset.cartDel));
-        saveCart(); renderCartUI();
+        saveCart(); renderCartUI(); renderCatalog();
       }));
 
       const enough = liveBalance >= sum;
@@ -1007,44 +1115,45 @@
 
       const now = Date.now();
       liveBalance = Number((liveBalance - sum).toFixed(2));
-      liveFrozen = Number((liveFrozen + sum).toFixed(2));
 
       cartItems.forEach((it) => {
-        for (let k = 0; k < Number(it.qty || 1); k++) {
-          const dealId = "DL-" + Math.floor(1000 + Math.random() * 9000);
-          const deal = {
-            id: dealId,
-            game: it.game,
-            lotId: it.id,
-            name: it.name,
-            price: Number(it.price),
-            photo: it.photo || "",
-            partnerNick: it.sellerNick || "@seller_trade",
-            role: "Продавец",
-            createdAt: now,
-            expiresAt: now + HOUR_MS,
-            status: "pending",
-          };
-          activeDeals.unshift(deal);
-          dealChats[dealId] = {
-            dealId,
-            game: it.game,
-            partnerNick: deal.partnerNick,
-            role: "Продавец",
-            itemName: deal.name,
-            price: deal.price,
-            messages: [],
-          };
-          selectedChatDealId = dealId;
-        }
+        const dealId = "DL-" + Math.floor(1000 + Math.random() * 9000);
+        const isOwnSale = String(it.sellerId) === String(userId);
+        if (isOwnSale) sellerFrozen = Number((sellerFrozen + Number(it.price)).toFixed(2));
+
+        const deal = {
+          id: dealId,
+          game: it.game,
+          lotId: it.id,
+          name: it.name,
+          price: Number(it.price),
+          photo: it.photo || "",
+          partnerNick: it.sellerNick || "@seller_trade",
+          role: "Продавец",
+          createdAt: now,
+          expiresAt: now + HOUR_MS,
+          status: "pending",
+        };
+        activeDeals.unshift(deal);
+        dealChats[dealId] = {
+          dealId,
+          game: it.game,
+          partnerNick: deal.partnerNick,
+          role: "Продавец",
+          itemName: deal.name,
+          price: deal.price,
+          messages: [],
+        };
+        selectedChatDealId = dealId;
       });
 
       cartItems = [];
       saveCart(); saveDeals(); saveChats();
       syncBalanceUI();
+      renderCatalog();
       cartModal.classList.remove("open");
       if (document.getElementById("view-catalog").classList.contains("active")) switchGameSubtab("chats");
-      tg?.sendData?.(JSON.stringify({ action: "cart_checkout", total: sum, locked_in_frozen: true }));
+      tg?.sendData?.(JSON.stringify({ action: "cart_checkout", total: sum }));
     });
 
     function addLotToCart(lot) {
@@ -1052,11 +1161,23 @@
         tg?.showAlert?.("Нельзя купить собственный выставленный предмет");
         return;
       }
-      const existing = cartItems.find((x) => String(x.id) === String(lot.id));
-      if (existing) existing.qty += 1;
-      else cartItems.push({ id: lot.id, game: currentGame, name: lot.name, price: Number(lot.price), photo: lot.photo || "", sellerNick: lot.sellerNick || "@seller_trade", qty: 1 });
+      if (cartItems.some((x) => String(x.id) === String(lot.id))) {
+        tg?.showAlert?.("Этот предмет уже в корзине (объявление уникально)");
+        return;
+      }
+      cartItems.push({
+        id: lot.id,
+        game: currentGame,
+        name: lot.name,
+        price: Number(lot.price),
+        photo: lot.photo || "",
+        sellerId: String(lot.sellerId || ""),
+        sellerNick: lot.sellerNick || "@seller_trade",
+        qty: 1,
+      });
       saveCart();
       renderCartUI();
+      renderCatalog();
     }
 
     function getGameItems(gameKey) { return [...(userLots[gameKey] || [])]; }
@@ -1072,8 +1193,11 @@
       emptyBox.style.display = "none";
       grid.innerHTML = items.map((item) => {
         const isOwn = String(item.sellerId) === String(userId);
+        const inCart = cartItems.some((x) => String(x.id) === String(item.id));
         const thumb = item.photo ? `<img src="${item.photo}" alt="${item.name}" />` : `<span>ITEM</span>`;
-        return `<article class="lot-card-mm2"><div class="lot-thumb-mm2">${thumb}</div><div class="lot-rarity">${(item.tag || "ЛОТ").toUpperCase()}</div><div class="lot-name-mm2">${item.name}</div><div class="lot-seller-note">${isOwn ? "Ваш лот" : item.sellerNick}</div><div class="lot-foot-mm2"><div class="lot-price-mm2"><span class="lot-from">от</span>${item.price} ₽</div><button class="lot-plus-btn ${isOwn ? "own-lot" : ""}" data-lot-id="${item.id}" type="button" ${isOwn ? "disabled" : ""}>+</button></div></article>`;
+        const btnCls = isOwn ? "own-lot" : (inCart ? "in-cart" : "");
+        const btnLabel = inCart ? "v" : "+";
+        return `<article class="lot-card-mm2"><div class="lot-thumb-mm2">${thumb}</div><div class="lot-rarity">${(item.tag || "ЛОТ").toUpperCase()}</div><div class="lot-name-mm2">${item.name}</div><div class="lot-seller-note">${isOwn ? "Ваш лот" : item.sellerNick}</div><div class="lot-foot-mm2"><div class="lot-price-mm2"><span class="lot-from">от</span>${item.price} ₽</div><button class="lot-plus-btn ${btnCls}" data-lot-id="${item.id}" type="button" ${isOwn ? "disabled" : ""}>${btnLabel}</button></div></article>`;
       }).join("");
       grid.querySelectorAll(".lot-plus-btn:not(.own-lot)").forEach((btn) => btn.addEventListener("click", () => {
         const lot = getGameItems(currentGame).find((x) => String(x.id) === String(btn.dataset.lotId));
@@ -1135,7 +1259,7 @@
 
       listEl.innerHTML = gameDeals.map((d) => {
         const chat = dealChats[d.id];
-        const last = chat.messages?.slice(-1)[0]?.text || "Заказ оплачен, средства заморожены.";
+        const last = chat.messages?.slice(-1)[0]?.text || "Заказ оплачен, ожидаем передачу.";
         return `<div class="chat-list-card ${d.id === selectedChatDealId ? "active-chat" : ""}" data-chat-deal="${d.id}"><div><div style="font-weight:800;font-size:15px;">${chat.partnerNick}</div><div style="font-size:12px;color:var(--muted);">${d.name} · ${last}</div></div><div style="font-weight:800;color:#38bdf8;">${d.price} ₽</div></div>`;
       }).join("");
       listEl.querySelectorAll("[data-chat-deal]").forEach((el) => el.addEventListener("click", () => { selectedChatDealId = el.dataset.chatDeal; renderDealChats(); }));
@@ -1153,9 +1277,9 @@
             <div style="font-size:16px;font-weight:800;margin-top:4px;">${activeDeal.name}</div>
             <div class="chat-status-pill">Ожидание передачи предметов</div>
           </div>
-          <div class="chat-hold-banner">Передайте товар покупателю. Сумма заморожена до передачи предмета.</div>
+          <div class="chat-hold-banner">Передайте товар покупателю. У продавца сумма замораживается до подтверждения передачи.</div>
           <div class="chat-messages">
-            <div class="chat-sys-msg">Заказ оплачен, средства заморожены. Ожидаем передачу предметов.</div>
+            <div class="chat-sys-msg">Заказ оплачен. Ожидаем передачу предметов.</div>
             ${(chat.messages || []).map((m) => `<div class="chat-msg me">${m.text}</div>`).join("")}
           </div>
           <div class="chat-input-row">
@@ -1223,7 +1347,6 @@
       activeDeals.forEach((d) => {
         if (d.status === "pending" && now >= d.expiresAt) {
           d.status = "expired"; changed = true;
-          liveFrozen = Math.max(0, Number((liveFrozen - Number(d.price)).toFixed(2)));
           liveBalance = Number((liveBalance + Number(d.price)).toFixed(2));
           syncBalanceUI();
           transactions.unshift({ type: "deposit", title: `Возврат · Сделка #${d.id}`, amount: Number(d.price), date: "Таймер истёк" });
@@ -1264,27 +1387,62 @@
       { id: "199", robux: "199 R$", price: 339 },
       { id: "400", robux: "400 R$", price: 599 },
       { id: "800", robux: "800 R$", price: 949 },
-      { id: "2000", robux: "2 000 R$", price: 2249 },
       { id: "4500", robux: "4 500 R$", price: 4899 },
     ];
-    let selectedPack = giftPacks[4];
+    const robuxCoinSvg = `
+      <svg class="robux-coin" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#FACC15" stroke="#EAB308" stroke-width="2"/>
+        <path d="M20 9L30 14.8V26.2L20 32L10 26.2V14.8L20 9Z" fill="#EAB308"/>
+        <rect x="16.5" y="17" width="7" height="7" rx="1.2" fill="#FACC15"/>
+      </svg>`;
+    let selectedPack = giftPacks[3];
     const giftGrid = document.getElementById("giftGrid");
     const giftMissingRow = document.getElementById("giftMissingRow");
     const giftMissingAmount = document.getElementById("giftMissingAmount");
     const giftActionBtn = document.getElementById("giftActionBtn");
     function updateGiftFooter() {
       const diff = selectedPack.price - liveBalance;
-      if (diff > 0.009) { giftMissingAmount.textContent = `${diff.toFixed(2)} ₽`; giftMissingRow.classList.add("show"); giftActionBtn.textContent = "Пополнить баланс"; }
-      else { giftMissingRow.classList.remove("show"); giftActionBtn.textContent = "Купить"; }
+      if (diff > 0.009) {
+        giftMissingAmount.textContent = `${diff.toFixed(2)} ₽`;
+        giftMissingRow.classList.add("show");
+        giftActionBtn.textContent = "Пополнить баланс";
+      } else {
+        giftMissingRow.classList.remove("show");
+        giftActionBtn.textContent = "Купить";
+      }
     }
     function renderGiftCards() {
-      giftGrid.innerHTML = giftPacks.map((p) => `<div class="gift-card ${selectedPack.id === p.id ? "selected" : ""}" data-pack="${p.id}"><span class="gift-check">v</span><div style="font-size:16px;font-weight:800;color:#38bdf8;">R$</div><div class="gift-amount">${p.robux}</div><div class="gift-price">${p.price} ₽</div></div>`).join("");
-      giftGrid.querySelectorAll(".gift-card").forEach((el) => el.addEventListener("click", () => { selectedPack = giftPacks.find((p) => p.id === el.dataset.pack) || giftPacks[0]; renderGiftCards(); updateGiftFooter(); }));
+      giftGrid.innerHTML = giftPacks.map((p) => `
+        <div class="gift-card ${selectedPack.id === p.id ? "selected" : ""}" data-pack="${p.id}">
+          <span class="gift-check">✓</span>
+          ${robuxCoinSvg}
+          <div class="gift-amount">${p.robux}</div>
+          <div class="gift-price">${p.price} ₽</div>
+        </div>`).join("");
+      giftGrid.querySelectorAll(".gift-card").forEach((el) => el.addEventListener("click", () => {
+        selectedPack = giftPacks.find((p) => p.id === el.dataset.pack) || giftPacks[0];
+        renderGiftCards();
+        updateGiftFooter();
+      }));
     }
     giftActionBtn.addEventListener("click", () => {
       const diff = selectedPack.price - liveBalance;
       tg?.sendData?.(JSON.stringify(diff > 0.009 ? { action: "topup_request", amount: Number(diff.toFixed(2)) } : { action: "buy_gift_card", pack: selectedPack.id, price: selectedPack.price }));
     });
+
+    const bgFlakes = document.getElementById("bgFlakes");
+    const bigSpots = [
+      { top: "14%", left: "6%", size: 58, rot: -12 },
+      { top: "24%", right: "5%", size: 70, rot: 18 },
+      { top: "48%", left: "4%", size: 64, rot: 8 },
+      { top: "62%", right: "6%", size: 56, rot: -20 },
+      { top: "78%", left: "10%", size: 62, rot: 14 },
+    ];
+    bgFlakes.innerHTML = bigSpots.map((s) => `
+      <svg class="bg-flake" style="top:${s.top};${s.left ? `left:${s.left};` : `right:${s.right};`}width:${s.size}px;height:${s.size}px;transform:rotate(${s.rot}deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+      </svg>
+    `).join("");
 
     const snowLayer = document.getElementById("snowLayer");
     const flakes = ["*", "+", ".", "*"];
@@ -1307,6 +1465,7 @@
 
     document.getElementById("profTopupBtn").addEventListener("click", () => tg?.sendData?.(JSON.stringify({ action: "topup_request" })));
     document.getElementById("profWithdrawBtn").addEventListener("click", () => tg?.sendData?.(JSON.stringify({ action: "withdraw_request" })));
+    document.getElementById("profHoldInfoBtn").addEventListener("click", () => tg?.showAlert?.("Средства в удержании переходят на баланс после подтверждения сделки."));
     document.getElementById("btnSupport").addEventListener("click", () => tg?.sendData?.(JSON.stringify({ action: "support_request" })));
 
     syncGameHeaderUI();
