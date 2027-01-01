@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b1424;
@@ -18,7 +18,7 @@
       --muted: #93a4c2;
       --accent: #38bdf8;
       --accent-2: #22d3ee;
-      --nav-bg: rgba(15, 23, 42, 0.92);
+      --nav-bg: rgba(15, 23, 42, 0.94);
       --border: rgba(255, 255, 255, 0.08);
     }
     body.theme-light {
@@ -28,7 +28,7 @@
       --card-2: #edf2f9;
       --text: #0f172a;
       --muted: #475569;
-      --nav-bg: rgba(255, 255, 255, 0.94);
+      --nav-bg: rgba(255, 255, 255, 0.96);
       --border: rgba(15, 23, 42, 0.1);
     }
     @media (prefers-color-scheme: light) {
@@ -39,7 +39,7 @@
         --card-2: #edf2f9;
         --text: #0f172a;
         --muted: #475569;
-        --nav-bg: rgba(255, 255, 255, 0.94);
+        --nav-bg: rgba(255, 255, 255, 0.96);
         --border: rgba(15, 23, 42, 0.1);
         background: radial-gradient(circle at 50% 0%, #dbeafe 0%, var(--bg) 52%);
       }
@@ -47,8 +47,10 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 164px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0 0 92px;
+      font-family: 'Rubik', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
       background: radial-gradient(circle at 50% 0%, #142744 0%, var(--bg) 48%);
       color: var(--text);
       min-height: 100vh;
@@ -58,20 +60,20 @@
 
     .corner-snow {
       position: fixed;
-      top: 52px;
-      width: 140px;
-      height: 140px;
+      top: 56px;
+      width: 175px;
+      height: 155px;
       pointer-events: none;
       z-index: 4;
-      color: rgba(148, 163, 184, 0.22);
+      color: rgba(148, 163, 184, 0.24);
     }
-    .corner-snow.left { left: -24px; transform: rotate(-10deg); }
-    .corner-snow.right { right: -24px; transform: scaleX(-1) rotate(-10deg); }
+    .corner-snow.left { left: -18px; }
+    .corner-snow.right { right: -18px; transform: scaleX(-1); }
 
     .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
     .snowflake {
       position: absolute; top: -24px; color: rgba(224, 242, 254, 0.72);
-      font-size: 13px; line-height: 1; user-select: none; animation: snowfall linear infinite;
+      font-size: 12px; line-height: 1; user-select: none; animation: snowfall linear infinite;
     }
     @keyframes snowfall {
       0% { transform: translateY(-24px) translateX(0) rotate(0deg); opacity: 0; }
@@ -82,18 +84,18 @@
 
     .topbar {
       position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 14px 14px 10px; background: var(--header-bg); border-bottom: 1px solid var(--border);
+      padding: 13px 14px 9px; background: var(--header-bg); border-bottom: 1px solid var(--border);
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand {
       position: relative; display: inline-flex; align-items: baseline;
-      font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: 25px;
-      letter-spacing: -0.3px; line-height: 1; padding-left: 2px; user-select: none; flex-shrink: 0;
+      font-family: 'Fredoka', 'Rubik', sans-serif; font-weight: 700; font-size: 25px;
+      letter-spacing: -0.4px; line-height: 1; padding-left: 2px; user-select: none; flex-shrink: 0;
       cursor: pointer; background: transparent; border: 0; padding-top: 0; padding-bottom: 0;
     }
-    .santa-hat { position: absolute; top: -15px; left: -10px; width: 29px; height: 23px; z-index: 2; pointer-events: none; }
+    .santa-hat { position: absolute; top: -14px; left: -11px; width: 30px; height: 23px; z-index: 2; pointer-events: none; }
     .brand .letter-grad {
-      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 48%, #7dd3fc 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 55%, #67e8f9 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
     }
     .brand .letter-white { color: var(--text); }
@@ -101,7 +103,7 @@
 
     .game-switcher-btn {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 4px 10px 4px 4px; border-radius: 999px;
+      height: 40px; padding: 4px 12px 4px 4px; border-radius: 999px;
       background: var(--card-2); border: 1px solid var(--border);
       color: var(--text); cursor: pointer; flex-shrink: 0;
     }
@@ -110,9 +112,9 @@
 
     .cart-pill-btn {
       position: relative; display: inline-flex; align-items: center; gap: 7px;
-      padding: 8px 13px; border-radius: 999px;
+      padding: 9px 15px; border-radius: 999px;
       background: var(--card-2); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #38bdf8; font-weight: 800; font-size: 13px; cursor: pointer; flex-shrink: 0;
+      color: #38bdf8; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0;
     }
     .cart-badge {
       position: absolute; top: -7px; left: -4px; min-width: 19px; height: 19px; padding: 0 5px;
@@ -135,9 +137,13 @@
     .b-red { background: #f87171; box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.78); animation-delay: 1.6s; }
     @keyframes twinkle { 0% { opacity: 0.72; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.06); } }
 
-    .winter-bg { position: relative; padding: 6px 18px 14px; z-index: 5; }
+    .winter-bg { position: relative; padding: 4px 18px 12px; z-index: 5; }
     .wrap-inner { position: relative; z-index: 5; }
 
+    h1, h2, .game-title, .prof-title, .cat-title, .bal-box-val {
+      font-family: 'Rubik', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
     h1 { margin: 4px 0 8px; text-align: center; font-size: 31px; font-weight: 800; line-height: 1.15; }
     h1 .grad-text { background: linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .subtitle { margin: 0 auto 18px; max-width: 330px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.45; }
@@ -154,9 +160,9 @@
     .g-adopt { background: linear-gradient(135deg, #5b8df6, #d982b8); }
     .g-mm2 { background: linear-gradient(135deg, #7f1d1d, #1e1b4b); }
 
-    .section-title { margin: 24px 0 6px; text-align: center; font-size: 24px; font-weight: 800; }
+    .section-title { margin: 22px 0 6px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
     .section-title span { background: linear-gradient(90deg, #38bdf8, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .section-sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 8px; }
     .all-reviews-link { display: block; text-align: center; color: #38bdf8; font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 14px; }
     .reviews { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
     .reviews::-webkit-scrollbar { display: none; }
@@ -215,7 +221,7 @@
     .primary-action-btn { width: 100%; border: 0; border-radius: 16px; padding: 15px 16px; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
     .primary-action-btn.disabled-btn { opacity: 0.45; cursor: not-allowed; }
 
-    .prof-title { font-size: 28px; font-weight: 800; margin: 6px 0 14px; }
+    .prof-title { font-size: 30px; font-weight: 800; margin: 8px 0 14px; }
     .prof-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 16px; margin-bottom: 14px; }
     .prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .prof-avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; font-size: 23px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
@@ -272,9 +278,9 @@
     .tx-minus { color: #f87171; font-weight: 800; }
     .tx-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-    .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 12px; }
-    .cat-title { font-size: 22px; font-weight: 800; margin: 0; }
-    .sell-chip { border: 0; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; white-space: nowrap; }
+    .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 14px; }
+    .cat-title { font-size: 28px; font-weight: 900; margin: 0; letter-spacing: -0.025em; }
+    .sell-chip { border: 0; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #38bdf8); color: #fff; white-space: nowrap; }
     .back-chip { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .cat-search { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px; }
     .lot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -293,14 +299,31 @@
     .lot-plus-btn.own-lot, .lot-plus-btn.in-cart { opacity: 0.55; background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .lot-remove-btn { width: 34px; height: 34px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.12); color: #f87171; font-size: 14px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
-    .buyer-rating-card, .sell-header-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .buyer-rating-top { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; width: 100%; }
-    .buyer-rating-top b, .sell-rating-val { font-size: 22px; font-weight: 800; }
+    .buyer-rating-card, .sell-header-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 15px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .buyer-rating-left { display: flex; flex-direction: column; gap: 8px; }
+    .buyer-rating-top { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; }
+    .buyer-rating-top b, .sell-rating-val { font-size: 24px; font-weight: 900; }
+    .buyer-limit-pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      color: #34d399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .buyer-limit-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .buyer-help-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0;
+    }
+    .withdraw-all-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; border: 0; border-radius: 16px; padding: 15px 18px;
+      background: linear-gradient(90deg, #3b82f6, #4f8ef7); color: #fff;
+      font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 14px;
+    }
     .sell-rating-sub { font-size: 12px; color: #34d399; margin-top: 4px; }
     .sell-section-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 2px 10px; font-size: 15px; font-weight: 800; }
     .sell-count { color: var(--muted); font-weight: 700; }
     .empty-deals-box { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px 18px; text-align: center; margin-top: 12px; }
-    .empty-deals-ico { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 14px; background: var(--card-2); display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--muted); }
+    .empty-deals-ico { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; background: var(--card-2); display: grid; place-items: center; color: var(--muted); }
     .deal-card { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
     .deal-timer-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
 
@@ -359,7 +382,7 @@
     .cart-insufficient.show { display: block; }
 
     .floating-cart-bar {
-      position: fixed; left: 12px; right: 12px; bottom: 86px; z-index: 44;
+      position: fixed; left: 12px; right: 12px; bottom: 80px; z-index: 44;
       display: none; align-items: center; justify-content: space-between; gap: 12px;
       padding: 13px 18px; border-radius: 22px; border: 0; cursor: pointer;
       background: linear-gradient(90deg, #3b82f6, #60a5fa); color: #fff; font-weight: 800;
@@ -376,26 +399,28 @@
     .view.active { display: block; }
 
     .bottom-nav, .game-subnav {
-      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45;
+      position: fixed; left: 12px; right: 12px; bottom: 10px; z-index: 45;
       display: grid; gap: 2px; padding: 6px;
       border-radius: 26px; background: var(--nav-bg); border: 1px solid var(--border);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
     .bottom-nav { grid-template-columns: repeat(4, 1fr); }
-    .game-subnav { display: none; grid-template-columns: repeat(6, 1fr); }
+    .game-subnav { display: none; grid-template-columns: repeat(5, 1fr); }
     .game-subnav.show { display: grid; }
-    .nav-btn, .gsub-btn { border: 0; background: transparent; color: var(--muted); padding: 7px 2px; border-radius: 20px; font-size: 9.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; }
-    .nav-btn svg, .gsub-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nav-btn, .gsub-btn { border: 0; background: transparent; color: var(--muted); padding: 7px 2px; border-radius: 20px; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; }
+    .nav-btn svg, .gsub-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .nav-btn.active, .gsub-btn.active { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
   </style>
 </head>
 <body>
-  <svg class="corner-snow left" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
-    <path d="M10 10L120 120M10 10L12 72M10 10L72 12M48 48L24 96M48 48L96 24M84 84L68 134M84 84L134 68"/>
+  <svg class="corner-snow left" viewBox="0 0 180 160" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M-8 14L138 118"/>
+    <path d="M18 32L10 76M18 32L60 24M44 51L36 96M44 51L88 43M72 71L64 116M72 71L116 63M100 91L94 134M100 91L142 84"/>
   </svg>
-  <svg class="corner-snow right" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
-    <path d="M10 10L120 120M10 10L12 72M10 10L72 12M48 48L24 96M48 48L96 24M84 84L68 134M84 84L134 68"/>
+  <svg class="corner-snow right" viewBox="0 0 180 160" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M-8 14L138 118"/>
+    <path d="M18 32L10 76M18 32L60 24M44 51L36 96M44 51L88 43M72 71L64 116M72 71L116 63M100 91L94 134M100 91L142 84"/>
   </svg>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
@@ -465,7 +490,9 @@
           <input class="cat-search" id="catSearch" type="search" placeholder="Поиск предметов..." />
           <div class="lot-grid" id="lotGrid"></div>
           <div class="empty-deals-box" id="emptyMarketBox" style="display:none;">
-            <div class="empty-deals-ico">[0]</div>
+            <div class="empty-deals-ico">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            </div>
             <div style="font-size:19px;font-weight:800;margin-bottom:8px;">Нет активных объявлений</div>
             <div style="font-size:14px;color:var(--muted);line-height:1.45;">Предметы выставленные на продажу появятся здесь — отсюда их можно купить.</div>
           </div>
@@ -473,15 +500,35 @@
 
         <div id="gsub-items" style="display:none;">
           <div class="buyer-rating-card">
-            <div class="buyer-rating-top"><span>Рейтинг покупателя</span><b id="gameBuyerRating">7.00</b></div>
+            <div class="buyer-rating-left">
+              <div class="buyer-rating-top">
+                <span>Рейтинг покупателя</span>
+                <b id="gameBuyerRating">7.00</b>
+              </div>
+              <div class="buyer-limit-pill" id="buyerLimitPill">До ограничения 7.00 балла</div>
+            </div>
+            <button class="buyer-help-btn" id="buyerRatingHelpBtn" type="button" aria-label="Справка">?</button>
           </div>
-          <button class="primary-action-btn" id="withdrawAllDealsBtn" type="button" style="margin-bottom:14px;">Вывести всё</button>
+
+          <button class="withdraw-all-btn" id="withdrawAllDealsBtn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>
+            </svg>
+            <span>Вывести всё</span>
+          </button>
+
           <div id="activeDealsList"></div>
           <div class="empty-deals-box" id="emptyDealsBox" style="display:none;">
-            <div class="empty-deals-ico">[]</div>
-            <div style="font-size:20px;font-weight:800;margin-bottom:8px;">Нет активных покупок</div>
+            <div class="empty-deals-ico">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8l-9-5-9 5 9 5 9-5z"/>
+                <path d="M3 8v8l9 5 9-5V8"/>
+                <path d="M12 13v8"/>
+              </svg>
+            </div>
+            <div style="font-size:21px;font-weight:800;margin-bottom:8px;">Нет активных покупок</div>
             <div style="font-size:14px;color:var(--muted);line-height:1.45;margin-bottom:18px;">Предметы, купленные на маркете, появятся здесь — отсюда их можно вывести в игру.</div>
-            <button class="primary-action-btn" id="goMarketFromItemsBtn" type="button" style="padding:11px 20px;font-size:14px;">Перейти в маркет</button>
+            <button class="primary-action-btn" id="goMarketFromItemsBtn" type="button" style="width:auto;padding:12px 24px;font-size:15px;border-radius:999px;">Перейти в маркет</button>
           </div>
         </div>
 
@@ -498,7 +545,9 @@
           <div class="sell-section-head"><span>На продаже</span><span class="sell-count" id="onSaleCount">0</span></div>
           <div class="lot-grid" id="onSaleGrid"></div>
           <div class="empty-deals-box" id="emptySaleBox" style="display:none;">
-            <div class="empty-deals-ico">[0]</div>
+            <div class="empty-deals-ico">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            </div>
             <div style="font-size:19px;font-weight:800;margin-bottom:8px;">Нет активных объявлений</div>
             <div style="font-size:14px;color:var(--muted);line-height:1.45;">Предметы выставленные на продажу появятся здесь — отсюда их можно купить.</div>
           </div>
@@ -524,7 +573,7 @@
               <div class="robux-input-row"><input class="robux-num-input" id="robuxGetInput" type="number" min="1" value="1000" /><span class="robux-unit">R$</span></div>
               <div class="robux-input-sub">В наличии <b>1 495 489 R$</b></div>
             </div>
-            <div class="swap-wrap"><div class="swap-circle">^v</div></div>
+            <div class="swap-wrap"><div class="swap-circle">⇅</div></div>
             <div class="robux-input-box">
               <div class="robux-input-label">Ты заплатишь</div>
               <div class="robux-input-row"><input class="robux-num-input" id="robuxPayInput" type="number" min="1" step="0.01" value="869.57" /><span class="robux-unit">₽</span></div>
@@ -709,21 +758,21 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div style="font-weight:800;font-size:18px;">Выберите игру</div>
-        <button class="sheet-close-btn" id="gamePickerClose" type="button">X</button>
+        <button class="sheet-close-btn" id="gamePickerClose" type="button">✕</button>
       </div>
       <button class="game-pick-btn" data-pick-game="adopt_me" type="button">
         <span class="game-pick-left">
           <img src="adopt.jpg" alt="Adopt me" onerror="this.onerror=null;this.src='mm2.jpg';" />
           <span>Adopt me</span>
         </span>
-        <span class="game-pick-check">v</span>
+        <span class="game-pick-check">✓</span>
       </button>
       <button class="game-pick-btn" data-pick-game="mm2" type="button">
         <span class="game-pick-left">
           <img src="murdermystery2.jpg" alt="Murder mystery 2" onerror="this.onerror=null;this.src='mm2.jpg';" />
           <span>Murder mystery 2</span>
         </span>
-        <span class="game-pick-check">v</span>
+        <span class="game-pick-check">✓</span>
       </button>
     </div>
   </div>
@@ -765,7 +814,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <button class="back-chip" id="sellCancelBtn" type="button">&lt;</button>
         <div style="font-weight:800;font-size:18px;">О товаре</div>
-        <button class="back-chip" id="sellCloseX" type="button">X</button>
+        <button class="back-chip" id="sellCloseX" type="button">✕</button>
       </div>
       <div class="sell-game-banner">
         <div class="sell-game-left">
@@ -812,13 +861,14 @@
     <button class="gsub-btn" data-gsub="items" type="button"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span>Предметы</span></button>
     <button class="gsub-btn" data-gsub="sell" type="button"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg><span>Продажа</span></button>
     <button class="gsub-btn" data-gsub="chats" type="button"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Чаты</span></button>
-    <button class="gsub-btn" data-gsub="robux" type="button"><svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>Робуксы</span></button>
     <button class="gsub-btn" data-gsub="profile" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Профиль</span></button>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    const API_BASE = ""; // Укажи HTTPS URL бэкенда при деплое, например https://api.example.com
 
     const params = new URLSearchParams(location.search);
     const numParam = (k, def) => { const v = parseFloat(params.get(k)); return Number.isFinite(v) ? v : def; };
@@ -979,7 +1029,6 @@
       const thumb = document.getElementById("headerGameThumb");
       thumb.src = meta.img;
       thumb.alt = meta.title;
-      document.getElementById("catTitle").textContent = meta.title;
       document.getElementById("sellGameTitle").textContent = meta.title;
       document.getElementById("sellGameIcon").src = meta.img;
       document.querySelectorAll("[data-pick-game]").forEach((b) => b.classList.toggle("active", b.dataset.pickGame === currentGame));
@@ -1037,6 +1086,24 @@
 
     function switchGameSubtab(subtab) {
       currentGameSubtab = subtab;
+      const catTitle = document.getElementById("catTitle");
+      const openSellBtn = document.getElementById("openSellBtn");
+      const meta = gameMeta[currentGame] || gameMeta.adopt_me;
+
+      if (subtab === "items") {
+        catTitle.textContent = "Предметы";
+        openSellBtn.style.display = "none";
+      } else if (subtab === "sell") {
+        catTitle.textContent = "Продажа";
+        openSellBtn.style.display = "inline-flex";
+      } else if (subtab === "chats") {
+        catTitle.textContent = "Чаты";
+        openSellBtn.style.display = "none";
+      } else {
+        catTitle.textContent = meta.title;
+        openSellBtn.style.display = "inline-flex";
+      }
+
       document.getElementById("gsub-market").style.display = subtab === "market" ? "block" : "none";
       document.getElementById("gsub-items").style.display = subtab === "items" ? "block" : "none";
       document.getElementById("gsub-sell").style.display = subtab === "sell" ? "block" : "none";
@@ -1052,7 +1119,7 @@
     document.querySelectorAll("[data-open-game]").forEach((c) => c.addEventListener("click", () => openGameCatalog(c.dataset.openGame)));
     document.querySelectorAll("#gameSubnav .gsub-btn").forEach((b) => b.addEventListener("click", () => {
       const m = b.dataset.gsub;
-      if (m === "robux" || m === "profile") return switchTab(m);
+      if (m === "profile") return switchTab(m);
       switchGameSubtab(m);
     }));
 
@@ -1101,7 +1168,7 @@
               <div style="font-size:12px;color:var(--muted);">${gameMeta[it.game]?.title || it.game} · ${it.sellerNick}</div>
               <div class="cart-qty-controls">
                 <span style="font-size:12px;color:var(--muted);">1 шт (уникальный лот)</span>
-                <button class="cart-qty-btn" data-cart-del="${it.id}" type="button" style="color:#f87171;">x</button>
+                <button class="cart-qty-btn" data-cart-del="${it.id}" type="button" style="color:#f87171;">✕</button>
               </div>
             </div>
           </div>
@@ -1125,7 +1192,16 @@
     document.getElementById("cartCloseBtn").addEventListener("click", () => cartModal.classList.remove("open"));
     cartModal.addEventListener("click", (e) => { if (e.target === cartModal) cartModal.classList.remove("open"); });
 
-    document.getElementById("cartCheckoutBtn").addEventListener("click", () => {
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(`${API_BASE.replace(/\/$/, "")}${path}`, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    document.getElementById("cartCheckoutBtn").addEventListener("click", async () => {
       const { count, sum } = getCartStats();
       if (!count) return;
       if (liveBalance < sum) {
@@ -1136,40 +1212,59 @@
       }
 
       const now = Date.now();
-      liveBalance = Number((liveBalance - sum).toFixed(2));
-      const firstSellerId = Number(cartItems[0]?.sellerId) || 0;
+      let firstSellerId = 0;
 
+      if (API_BASE) {
+        try {
+          for (const it of cartItems) {
+            const out = await apiFetch("/api/deals/checkout", {
+              method: "POST",
+              body: JSON.stringify({ lot_id: String(it.id), buyer_id: String(userId), buyer_nick: sellerHandle }),
+            });
+            if (out?.buyer_balance?.balance != null) liveBalance = Number(out.buyer_balance.balance);
+            const dealId = out?.deal_id || ("DL-" + Math.floor(1000 + Math.random() * 9000));
+            const deal = {
+              id: dealId,
+              game: it.game,
+              lotId: it.id,
+              name: it.name,
+              price: Number(it.price),
+              photo: it.photo || "",
+              partnerNick: it.sellerNick || "@seller_trade",
+              role: "Продавец",
+              createdAt: now,
+              expiresAt: now + HOUR_MS,
+              status: "pending",
+            };
+            activeDeals.unshift(deal);
+            dealChats[dealId] = { dealId, game: it.game, partnerNick: deal.partnerNick, role: "Продавец", itemName: deal.name, price: deal.price, messages: [] };
+            selectedChatDealId = dealId;
+          }
+          cartItems = [];
+          saveCart(); saveDeals(); saveChats();
+          syncBalanceUI();
+          cartModal.classList.remove("open");
+          switchGameSubtab("chats");
+          return;
+        } catch (err) {
+          console.warn(err);
+        }
+      }
+
+      liveBalance = Number((liveBalance - sum).toFixed(2));
+      firstSellerId = Number(cartItems[0]?.sellerId) || 0;
       cartItems.forEach((it) => {
         const dealId = "DL-" + Math.floor(1000 + Math.random() * 9000);
-        const isOwnSale = String(it.sellerId) === String(userId);
-        if (isOwnSale) sellerFrozen = Number((sellerFrozen + Number(it.price)).toFixed(2));
-
+        if (String(it.sellerId) === String(userId)) sellerFrozen = Number((sellerFrozen + Number(it.price)).toFixed(2));
         const deal = {
-          id: dealId,
-          game: it.game,
-          lotId: it.id,
-          name: it.name,
-          price: Number(it.price),
-          photo: it.photo || "",
-          partnerNick: it.sellerNick || "@seller_trade",
-          role: "Продавец",
-          createdAt: now,
-          expiresAt: now + HOUR_MS,
-          status: "pending",
+          id: dealId, game: it.game, lotId: it.id, name: it.name, price: Number(it.price),
+          photo: it.photo || "", partnerNick: it.sellerNick || "@seller_trade", role: "Продавец",
+          createdAt: now, expiresAt: now + HOUR_MS, status: "pending",
         };
         activeDeals.unshift(deal);
-        dealChats[dealId] = {
-          dealId,
-          game: it.game,
-          partnerNick: deal.partnerNick,
-          role: "Продавец",
-          itemName: deal.name,
-          price: deal.price,
-          messages: [],
-        };
+        dealChats[dealId] = { dealId, game: it.game, partnerNick: deal.partnerNick, role: "Продавец", itemName: deal.name, price: deal.price, messages: [] };
         selectedChatDealId = dealId;
       });
-
       cartItems = [];
       saveCart(); saveDeals(); saveChats();
       syncBalanceUI();
@@ -1180,27 +1275,13 @@
     });
 
     function addLotToCart(lot) {
-      if (String(lot.sellerId) === String(userId)) {
-        tg?.showAlert?.("Нельзя купить собственный выставленный предмет");
-        return;
-      }
-      if (cartItems.some((x) => String(x.id) === String(lot.id))) {
-        tg?.showAlert?.("Этот предмет уже в корзине (объявление уникально)");
-        return;
-      }
+      if (String(lot.sellerId) === String(userId)) { tg?.showAlert?.("Нельзя купить собственный выставленный предмет"); return; }
+      if (cartItems.some((x) => String(x.id) === String(lot.id))) { tg?.showAlert?.("Этот предмет уже в корзине (объявление уникально)"); return; }
       cartItems.push({
-        id: lot.id,
-        game: currentGame,
-        name: lot.name,
-        price: Number(lot.price),
-        photo: lot.photo || "",
-        sellerId: String(lot.sellerId || ""),
-        sellerNick: lot.sellerNick || "@seller_trade",
-        qty: 1,
+        id: lot.id, game: currentGame, name: lot.name, price: Number(lot.price),
+        photo: lot.photo || "", sellerId: String(lot.sellerId || ""), sellerNick: lot.sellerNick || "@seller_trade", qty: 1,
       });
-      saveCart();
-      renderCartUI();
-      renderCatalog();
+      saveCart(); renderCartUI(); renderCatalog();
     }
 
     function getGameItems(gameKey) { return [...(userLots[gameKey] || [])]; }
@@ -1219,7 +1300,7 @@
         const inCart = cartItems.some((x) => String(x.id) === String(item.id));
         const thumb = item.photo ? `<img src="${item.photo}" alt="${item.name}" />` : `<span>ITEM</span>`;
         const btnCls = isOwn ? "own-lot" : (inCart ? "in-cart" : "");
-        const btnLabel = inCart ? "v" : "+";
+        const btnLabel = inCart ? "✓" : "+";
         return `<article class="lot-card-mm2"><div class="lot-thumb-mm2">${thumb}</div><div class="lot-rarity">${(item.tag || "ЛОТ").toUpperCase()}</div><div class="lot-name-mm2">${item.name}</div><div class="lot-seller-note">${isOwn ? "Ваш лот" : item.sellerNick}</div><div class="lot-foot-mm2"><div class="lot-price-mm2"><span class="lot-from">от</span>${item.price} ₽</div><button class="lot-plus-btn ${btnCls}" data-lot-id="${item.id}" type="button" ${isOwn ? "disabled" : ""}>${btnLabel}</button></div></article>`;
       }).join("");
       grid.querySelectorAll(".lot-plus-btn:not(.own-lot)").forEach((btn) => btn.addEventListener("click", () => {
@@ -1231,6 +1312,9 @@
 
     function renderMyItems() {
       document.getElementById("gameBuyerRating").textContent = buyerScore.toFixed(2);
+      const limitPill = document.getElementById("buyerLimitPill");
+      if (limitPill) limitPill.textContent = `До ограничения ${buyerScore.toFixed(2)} балла`;
+
       const now = Date.now();
       const deals = activeDeals.filter((d) => d.game === currentGame && d.status === "pending" && d.expiresAt > now);
       const listEl = document.getElementById("activeDealsList");
@@ -1246,6 +1330,9 @@
           </div>
         </div>`).join("");
     }
+    document.getElementById("buyerRatingHelpBtn")?.addEventListener("click", () => {
+      tg?.showAlert?.("Рейтинг покупателя влияет на лимиты покупок и вывода. Максимум — 7.00 балла.");
+    });
     document.getElementById("goMarketFromItemsBtn").addEventListener("click", () => switchGameSubtab("market"));
     document.getElementById("withdrawAllDealsBtn").addEventListener("click", () => tg?.sendData?.(JSON.stringify({ action: "withdraw_all_items", game: currentGame })));
 
@@ -1263,7 +1350,7 @@
         const showTimer = item.saleTimerStart && item.saleTimerEnd && now < item.saleTimerEnd;
         const timerHtml = showTimer ? `<span class="seller-timer-pill" data-sale-start="${item.saleTimerStart}" data-sale-end="${item.saleTimerEnd}">${fmtHMS(now - item.saleTimerStart)}</span>` : "";
         const thumb = item.photo ? `<img src="${item.photo}" alt="${item.name}" />` : `<span>ITEM</span>`;
-        return `<article class="lot-card-mm2"><div class="lot-thumb-mm2">${thumb}${timerHtml}</div><div class="lot-rarity">${(item.tag || "ЛОТ").toUpperCase()}</div><div class="lot-name-mm2">${item.name}</div><div class="lot-foot-mm2"><div class="lot-price-mm2"><span class="lot-from">от</span>${item.price} ₽</div><button class="lot-remove-btn" data-remove-lot="${item.id}" type="button">X</button></div></article>`;
+        return `<article class="lot-card-mm2"><div class="lot-thumb-mm2">${thumb}${timerHtml}</div><div class="lot-rarity">${(item.tag || "ЛОТ").toUpperCase()}</div><div class="lot-name-mm2">${item.name}</div><div class="lot-foot-mm2"><div class="lot-price-mm2"><span class="lot-from">от</span>${item.price} ₽</div><button class="lot-remove-btn" data-remove-lot="${item.id}" type="button">✕</button></div></article>`;
       }).join("");
       grid.querySelectorAll("[data-remove-lot]").forEach((btn) => btn.addEventListener("click", () => {
         userLots[currentGame] = (userLots[currentGame] || []).filter((x) => String(x.id) !== String(btn.dataset.removeLot));
@@ -1412,9 +1499,9 @@
     ];
     const robuxCoinSvg = `
       <svg class="robux-coin" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M20 3L35 11.6V28.4L20 37L5 28.4V11.6L20 3Z" fill="#FACC15"/>
-        <path d="M20 8.5L30.2 14.4V25.6L20 31.5L9.8 25.6V14.4L20 8.5Z" fill="#0F1C31"/>
-        <rect x="16.5" y="16.5" width="7" height="7" rx="1.2" fill="#FACC15"/>
+        <path d="M20 2.5L35.5 11.4V28.6L20 37.5L4.5 28.6V11.4L20 2.5Z" fill="#F5B800"/>
+        <path d="M20 8.2L30.5 14.2V25.8L20 31.8L9.5 25.8V14.2L20 8.2Z" fill="var(--card)"/>
+        <rect x="16.2" y="16.2" width="7.6" height="7.6" rx="1.6" fill="#F5B800"/>
       </svg>`;
     let selectedPack = giftPacks[3];
     const giftGrid = document.getElementById("giftGrid");
@@ -1453,10 +1540,10 @@
 
     const snowLayer = document.getElementById("snowLayer");
     const flakes = ["❄", "✦", "•", "❄"];
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 18; i++) {
       const el = document.createElement("span");
       el.className = "snowflake"; el.textContent = flakes[i % flakes.length];
-      el.style.left = Math.random() * 100 + "%"; el.style.fontSize = (9 + Math.random() * 9) + "px";
+      el.style.left = Math.random() * 100 + "%"; el.style.fontSize = (9 + Math.random() * 8) + "px";
       el.style.animationDuration = (8 + Math.random() * 10) + "s"; el.style.animationDelay = (-Math.random() * 16) + "s";
       el.style.setProperty("--drift", (Math.random() * 44 - 22) + "px");
       snowLayer.appendChild(el);
@@ -1467,7 +1554,7 @@
       { name: "Пи Рожок", date: "8 ноя в 20:28", text: "Никаких проблем с трансферами и выводом годли не было." },
       { name: "Lesha A.", date: "17 окт в 18:57", text: "Покупаю робуксы и годли уже 4 месяца — ни разу не подвёл." },
     ];
-    document.getElementById("reviewsTrack").innerHTML = reviewsData.map((r) => `<article class="review-card"><div class="review-top"><span class="quote-mark">"</span><span class="stars">*****</span></div><div class="review-text">${r.text}</div><div class="review-author"><div class="review-avatar">${r.name[0]}</div><div><div class="review-name">${r.name}</div><div class="review-date">${r.date}</div></div></div></article>`).join("");
+    document.getElementById("reviewsTrack").innerHTML = reviewsData.map((r) => `<article class="review-card"><div class="review-top"><span class="quote-mark">“</span><span class="stars">★★★★★</span></div><div class="review-text">${r.text}</div><div class="review-author"><div class="review-avatar">${r.name[0]}</div><div><div class="review-name">${r.name}</div><div class="review-date">${r.date}</div></div></div></article>`).join("");
     document.getElementById("reviewsDots").innerHTML = reviewsData.map((_, i) => `<span class="review-dot ${i === 0 ? "active" : ""}"></span>`).join("");
 
     document.getElementById("profTopupBtn").addEventListener("click", () => tg?.sendData?.(JSON.stringify({ action: "topup_request" })));
